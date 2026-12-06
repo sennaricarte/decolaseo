@@ -175,6 +175,48 @@ export const segments: Segment[] = [
       { q: 'Vocês cuidam das fotos?', a: 'Orientamos a escolha e o tratamento das imagens. A produção das fotos fica com você ou com um fotógrafo.' },
     ],
   },
+  {
+    slug: 'desentupidoras-e-controle-de-pragas',
+    name: 'Desentupidoras e controle de pragas',
+    short: 'Sites e SEO para serviços de emergência e atendimento local, como desentupidoras e dedetizadoras.',
+    title: 'Criação de sites e SEO para desentupidoras e controle de pragas',
+    h1: 'Sites e SEO para desentupidoras e controle de pragas',
+    description: 'Criação de sites e SEO local para desentupidoras, dedetizadoras e serviços de emergência. Veja sites que já criamos e como aparecer quando o cliente busca socorro.',
+    intro: 'Quem procura desentupidora ou dedetizadora está com pressa. Escolhe quem aparece primeiro e passa confiança. O site precisa ser rápido, mostrar o telefone e deixar claro onde você atende.',
+    challenges: [
+      'O cliente busca em momento de urgência e decide em segundos.',
+      'Muitas empresas disputam as mesmas buscas na mesma cidade.',
+      'O site não deixa claro quais cidades e bairros são atendidos.',
+      'Serviços diferentes ficam misturados em uma única página.',
+      'O telefone e o WhatsApp demoram a ser encontrados, principalmente no celular.',
+    ],
+    solutions: [
+      { t: 'Contato sempre à vista', d: 'Botões de ligar e de WhatsApp fixos em todas as páginas, pensados para o celular.' },
+      { t: 'Página por serviço', d: 'Uma página para cada serviço, como desentupimento de pia, vaso, esgoto, ou descupinização e dedetização.' },
+      { t: 'Páginas por região', d: 'Páginas para as cidades e regiões atendidas, só com informação verdadeira sobre a cobertura.' },
+      { t: 'SEO local', d: 'Perfil da Empresa no Google e dados estruturados para aparecer nas buscas locais e no mapa.' },
+      { t: 'Velocidade no celular', d: 'Site leve, que abre rápido mesmo com internet fraca, quando o cliente tem pressa.' },
+      { t: 'Confiança', d: 'Certificações, garantia e forma de atendimento explicados com clareza, sem prometer o que não pode ser comprovado.' },
+    ],
+    structure: [
+      { t: 'Início', d: 'Serviço principal, região atendida e botões de contato.' },
+      { t: 'Serviços', d: 'Uma página para cada tipo de serviço.' },
+      { t: 'Áreas atendidas', d: 'Cidades e regiões, com página própria quando houver cobertura real.' },
+      { t: 'Como funciona', d: 'Do chamado ao serviço concluído, em etapas simples.' },
+      { t: 'Perguntas frequentes', d: 'Prazo de chegada, orçamento, garantia e formas de pagamento.' },
+      { t: 'Contato', d: 'Telefone, WhatsApp e horário de atendimento.' },
+    ],
+    who: 'uma desentupidora ou empresa de controle de pragas',
+    caseSlugs: ['desentop-bairro', 'desentupidora-central', 'cupim-eco'],
+    note: 'Prazos de chegada, garantia, certificações e regiões atendidas só entram no site se forem reais e comprovados. Registros e licenças da empresa devem constar da forma exigida pelos órgãos competentes.',
+    faq: [
+      { q: 'Vale ter uma página para cada cidade atendida?', a: 'Vale quando a empresa realmente atende a cidade. Cada página precisa ter conteúdo útil e próprio, sem texto repetido só para trocar o nome.' },
+      { q: 'O site ajuda a aparecer quando o cliente busca urgência?', a: 'Ajuda, junto com o Perfil da Empresa no Google. Não existe garantia de posição, e a concorrência local pesa no resultado.' },
+      { q: 'Posso informar atendimento 24 horas?', a: 'Somente se a empresa realmente atender nesse regime. Informação inverídica prejudica a confiança e pode gerar problemas com o cliente.' },
+      { q: 'O que muda se o atendimento for feito por empresas parceiras?', a: 'O site deve deixar isso claro ao cliente. Transparência sobre quem executa o serviço evita problemas e passa mais confiança.' },
+      { q: 'O site precisa mostrar preços?', a: 'Não é obrigatório. Como cada caso varia, muitos negócios pedem uma avaliação ou orçamento pelo WhatsApp antes de informar valores.' },
+    ],
+  },
 ];
 
 export const segmentBySlug = (slug: string) => segments.find((s) => s.slug === slug)!;

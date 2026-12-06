@@ -103,3 +103,5 @@ Se há suspensão, não crie outro perfil. Corrija o motivo e peça reanálise p
 Faça uma auditoria rápida do seu perfil com a lista acima. Se quiser ajuda para estruturar o perfil e o site juntos, [fale com a gente](/contato/) e veja como funciona a [consultoria de SEO](/servicos/consultoria-seo/).
 
 Tem loja ou várias unidades? Veja o [site e SEO para construção e indústria](/segmentos/construcao-e-industria/) e o de [clínicas e saúde](/segmentos/clinicas-e-saude/).
+
+Trabalha com serviço de emergência? Veja o [site para desentupidoras e controle de pragas](/segmentos/desentupidoras-e-controle-de-pragas/).
