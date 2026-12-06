@@ -35,7 +35,7 @@ const org = {
   areaServed: { '@type': 'Country', name: 'Brasil' },
   serviceType: ['Criação de sites', 'Consultoria de SEO', 'Link building', 'GEO e AEO'],
   founder: { '@id': `${SITE.url}/#senna` },
-  sameAs: [SITE.instagram],
+  sameAs: [SITE.instagram, SITE.facebook],
   ...(SITE.email ? { email: SITE.email } : {}),
   ...(SITE.whatsapp ? { telephone: `+${SITE.whatsapp}` } : {}),
 };

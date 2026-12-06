@@ -9,6 +9,7 @@ export const SITE = {
   whatsapp: (import.meta.env.PUBLIC_WHATSAPP || '5511961485763').replace(/\D/g, ''),
   email: import.meta.env.PUBLIC_EMAIL ?? '',
   instagram: 'https://www.instagram.com/decolaseo/',
+  facebook: 'https://www.facebook.com/SennaRicarte/',
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
   // Mantenha false até cada cliente autorizar a exibição pública do case.
   casesPublic: false,
