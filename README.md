@@ -15,11 +15,14 @@ Site estático em Astro 5. Sem backend. Deploy na Vercel.
 5. Textos de serviços e FAQ: revise prazos e condições. Nada foi inventado, mas confirme o que a Decola realmente oferece.
 6. "Diagnóstico": o texto não diz "gratuito". Ajuste se for gratuito.
 
-## Vercel
-- Framework: Astro. Build: `npm run build`. Saída: `dist`.
-- `vercel.json` já define `trailingSlash: true` (emite 308). Se quiser 301 explícito em redirects, use `statusCode: 301`.
-- Domínio: adicione decolaseo.com.br e configure www → apex no painel Domains.
-- Depois: Search Console, enviar `https://decolaseo.com.br/sitemap-index.xml`.
+## Cloudflare Pages
+- Dashboard: Workers & Pages > Create > Pages > Connect to Git > repo `sennaricarte/decolaseo`, branch `main`.
+- Framework preset: Astro. Build command: `npm run build`. Output directory: `dist`.
+- Variables (Settings > Variables, Production): `PUBLIC_WHATSAPP`, `PUBLIC_EMAIL`, opcional `PUBLIC_GTM_ID`. Elas entram no build, então faça um novo deploy após alterar.
+- `.node-version` já fixa o Node 22. Headers de segurança e cache estão em `public/_headers`.
+- Domínio: Custom domains > `decolaseo.com.br` (e `www`). Se o DNS já está na Cloudflare, o registro é criado sozinho. Configure www -> apex em Rules > Redirect Rules (301).
+- URLs com barra final: o Pages já redireciona `/sobre` para `/sobre/`.
+- Depois: envie `https://decolaseo.com.br/sitemap-index.xml` no Search Console.
 
 ## Gates
 - Pilar do blog fica em noindex e fora do sitemap enquanto houver menos de 3 spokes publicados (hoje há 4, então está indexável).
