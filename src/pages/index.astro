@@ -116,7 +116,8 @@ const schema = [
         </div>
         <div class="grid g3">
           {latest.map((p) => (
-            <a class="card post-card" href={`/blog/${p.id}/`}>
+            <a class={`card post-card${p.data.cover ? ' has-cover' : ''}`} href={`/blog/${p.id}/`}>
+              {p.data.cover && <img class="post-bg" src={p.data.cover} width="1200" height="630" loading="lazy" decoding="async" alt="" />}
               <span class="tag">{p.data.role === 'pilar' ? 'Guia completo' : p.data.category}</span>
               <h3>{p.data.title}</h3>
               <span class="more" style="color:#fff">Ler mais →</span>
