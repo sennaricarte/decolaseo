@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { SITE } from '../config';
+---
+<Base
+  title="Sobre a Decola SEO"
+  description="Conheça a Decola SEO: criação de sites profissionais e consultoria de SEO com método, transparência e foco em resultado para negócios locais."
+  breadcrumbs={[{ name: 'Sobre', href: '/sobre/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Sobre</nav>
+      <h1>Sobre a Decola SEO</h1>
+      <p class="lead">Ajudamos negócios locais a serem encontrados e escolhidos por quem procura seus serviços.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <h2>O que fazemos</h2>
+      <p>A Decola SEO cria sites profissionais e faz consultoria de SEO. Também trabalhamos com backlinks e com otimização para respostas de IA.</p>
+      <h2>Como trabalhamos</h2>
+      <ul>
+        <li>Diagnóstico antes de qualquer proposta.</li>
+        <li>Prioridade por impacto e esforço.</li>
+        <li>Conteúdo baseado em informações confirmadas pelo cliente.</li>
+        <li>Relatórios simples, com próximos passos.</li>
+      </ul>
+      <h2>Quem está por trás</h2>
+      <p>A Decola SEO é conduzida por {SITE.author}, que une SEO, desenvolvimento web e conteúdo. A equipe comercial acompanha o atendimento aos clientes.</p>
+      <h2>Nosso princípio</h2>
+      <p>Autenticidade faz uma marca se destacar. Por isso, cada site mostra o que o negócio realmente faz, com a sua própria voz.</p>
+    </div>
+  </section>
+  <Cta />
+</Base>

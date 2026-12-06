@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { services } from '../../data/services';
+---
+<Base
+  title="Serviços de criação de sites e SEO"
+  description="Criação de sites profissionais, consultoria de SEO, backlinks e GEO/AEO para negócios locais crescerem no Google e nas respostas de IA."
+  breadcrumbs={[{ name: 'Serviços', href: '/servicos/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Serviços</nav>
+      <h1>Serviços</h1>
+      <p class="lead">Site, SEO, autoridade e presença em IA. Contrate separado ou em conjunto.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid g2">
+      {services.map((s) => (
+        <a class="card" href={`/servicos/${s.slug}/`}>
+          <div class="ico" aria-hidden="true">{s.icon}</div>
+          <h2 style="font-size:1.3rem">{s.name}</h2>
+          <p>{s.description}</p>
+          <span class="more">Ver detalhes →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

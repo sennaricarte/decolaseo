@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import { plans } from '../data/plans';
+import { waLink } from '../config';
+const faq = [
+  { q: 'Por que não há preços na página?', a: 'O valor depende do tamanho do site, da concorrência e do escopo. Enviamos uma proposta clara após o diagnóstico.' },
+  { q: 'Existe fidelidade mínima?', a: 'As condições são definidas na proposta. Explicamos tudo antes de você fechar.' },
+  { q: 'Posso começar só pelo site e fazer SEO depois?', a: 'Sim. O site já nasce com a base técnica, e o SEO mensal pode entrar quando você quiser.' },
+];
+---
+<Base
+  title="Planos de criação de sites e SEO"
+  description="Veja os planos da Decola SEO: site profissional, SEO mensal ou site + SEO completo. Solicite uma proposta sob medida."
+  breadcrumbs={[{ name: 'Planos', href: '/planos/' }]}
+  schema={[{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Planos</nav>
+      <h1>Planos e propostas</h1>
+      <p class="lead">Escolha o ponto de partida. Montamos a proposta de acordo com o seu negócio.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid g3">
+      {plans.map((p) => (
+        <div class={`card plan ${p.featured ? 'featured' : ''}`}>
+          {p.featured && <span class="badge">Mais procurado</span>}
+          <h2 style="font-size:1.35rem">{p.name}</h2>
+          <p>{p.tag}</p>
+          <p class="price">{p.price ?? 'Sob orçamento'}</p>
+          <ul class="list-check">{p.items.map((i) => <li>{i}</li>)}</ul>
+          <a class="btn" style="margin-top:auto;text-align:center" href={waLink(`Olá! Quero a proposta do plano: ${p.name}.`)}>{p.cta}</a>
+        </div>
+      ))}
+    </div>
+  </section>
+  <Faq items={faq} />
+  <Cta />
+</Base>

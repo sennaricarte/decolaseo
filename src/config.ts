@@ -1,0 +1,25 @@
+export const SITE = {
+  name: 'Decola SEO',
+  url: 'https://decolaseo.com.br',
+  tagline: 'Sites profissionais e consultoria completa de SEO',
+  description:
+    'A Decola SEO cria sites profissionais e faz consultoria de SEO para negócios locais aparecerem no Google e nas respostas de IA.',
+  author: 'Senna Ricarte',
+  // Preencha via .env (PUBLIC_WHATSAPP / PUBLIC_EMAIL). Nada é inventado aqui.
+  whatsapp: (import.meta.env.PUBLIC_WHATSAPP ?? '').replace(/\D/g, ''),
+  email: import.meta.env.PUBLIC_EMAIL ?? '',
+  gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
+  // Mantenha false até cada cliente autorizar a exibição pública do case.
+  casesPublic: false,
+};
+
+export const waLink = (msg = 'Olá! Quero um diagnóstico de SEO para o meu negócio.') =>
+  SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}` : '/contato/';
+
+export const NAV = [
+  { href: '/servicos/', label: 'Serviços' },
+  { href: '/planos/', label: 'Planos' },
+  { href: '/cases/', label: 'Cases' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/sobre/', label: 'Sobre' },
+];

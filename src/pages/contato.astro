@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, waLink } from '../config';
+const hasWa = !!SITE.whatsapp;
+---
+<Base
+  title="Contato e pedido de diagnóstico"
+  description="Fale com a Decola SEO pelo WhatsApp ou preencha o formulário para pedir o diagnóstico do seu site."
+  breadcrumbs={[{ name: 'Contato', href: '/contato/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Contato</nav>
+      <h1>Peça o seu diagnóstico</h1>
+      <p class="lead">Conte sobre o negócio e o site. Respondemos com o melhor caminho para o seu caso.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid g2" style="gap:40px">
+      <div>
+        {hasWa ? (
+          <form id="lead" class="form" novalidate>
+            <label>Seu nome<input name="nome" required autocomplete="name" /></label>
+            <label>Segmento do negócio<input name="segmento" placeholder="Ex.: clínica, restaurante, desentupidora" /></label>
+            <label>Cidade<input name="cidade" autocomplete="address-level2" /></label>
+            <label>Endereço do site (se tiver)<input name="site" inputmode="url" placeholder="seusite.com.br" /></label>
+            <label>O que você precisa?
+              <select name="interesse">
+                <option>Criar um site</option>
+                <option>Consultoria de SEO</option>
+                <option>Backlinks</option>
+                <option>GEO e AEO</option>
+                <option>Site + SEO completo</option>
+              </select>
+            </label>
+            <label>Mensagem<textarea name="msg" rows="4"></textarea></label>
+            <button class="btn btn-lg" type="submit">Enviar pelo WhatsApp</button>
+            <p class="muted" style="font-size:.88rem">Ao clicar, abrimos o WhatsApp com sua mensagem pronta.</p>
+          </form>
+        ) : (
+          <div class="notice">Canal de contato em configuração. Defina <code>PUBLIC_WHATSAPP</code> e <code>PUBLIC_EMAIL</code> no arquivo <code>.env</code> antes de publicar.</div>
+        )}
+      </div>
+      <div>
+        <h2>Outras formas de falar com a gente</h2>
+        <ul class="list-check">
+          {hasWa && <li><a href={waLink()}>WhatsApp</a></li>}
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        </ul>
+        <div class="callout"><strong>O que acontece depois?</strong> Analisamos as informações e indicamos o caminho: diagnóstico, proposta e próximos passos.</div>
+      </div>
+    </div>
+  </section>
+  {hasWa && (
+    <script is:inline define:vars={{ number: SITE.whatsapp }}>{`
+      var f=document.getElementById('lead');
+      if(f){f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var d=new FormData(f), g=function(k){return (d.get(k)||'').toString().trim()};
+        var t='Olá! Meu nome é '+g('nome')+'.\\n'
+          +(g('segmento')?'Segmento: '+g('segmento')+'\\n':'')
+          +(g('cidade')?'Cidade: '+g('cidade')+'\\n':'')
+          +(g('site')?'Site: '+g('site')+'\\n':'')
+          +'Preciso de: '+g('interesse')+'\\n'
+          +(g('msg')?g('msg'):'');
+        window.open('https://wa.me/'+number+'?text='+encodeURIComponent(t),'_blank','noopener');
+      });}
+    `}</script>
+  )}
+</Base>

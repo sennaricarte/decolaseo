@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import { services } from '../data/services';
+import { waLink } from '../config';
+
+const faq = [
+  { q: 'A Decola SEO faz o site e o SEO?', a: 'Sim. Criamos o site profissional e fazemos a consultoria de SEO, do diagnóstico à execução e ao relatório mensal.' },
+  { q: 'Vocês garantem a primeira posição no Google?', a: 'Não. Ninguém pode garantir posição. Trabalhamos com método, prioridade por impacto e esforço e relatórios claros.' },
+  { q: 'Para quais negócios vocês trabalham?', a: 'Principalmente negócios locais e prestadores de serviço que querem ser encontrados na sua cidade e região.' },
+  { q: 'O que é GEO e AEO?', a: 'São práticas para sua empresa ser entendida e citada em respostas de IA, como ChatGPT e os resumos de IA do Google.' },
+  { q: 'Como começo?', a: 'Peça um diagnóstico. Você conta sobre o negócio e o site atual, e nós indicamos o melhor caminho.' },
+];
+const schema = [
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base
+  title="Decola SEO | Criação de sites profissionais e consultoria de SEO"
+  description="Sites profissionais e consultoria completa de SEO para negócios locais aparecerem no Google e nas respostas de IA. Peça seu diagnóstico."
+  schema={schema}
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Sites profissionais + consultoria de SEO</p>
+      <h1>Seu negócio <em>encontrado no Google</em> por quem quer contratar.</h1>
+      <p class="lead">Criamos sites rápidos e fazemos SEO completo para negócios locais. Mais visibilidade, mais contatos e menos dependência de anúncio.</p>
+      <div class="actions">
+        <a class="btn btn-lg" href={waLink()}>Pedir diagnóstico do meu site</a>
+        <a class="btn btn-ghost btn-lg" href="/servicos/">Ver serviços</a>
+      </div>
+      <ul class="checks">
+        <li>SEO técnico desde o primeiro dia</li>
+        <li>Foco em contatos e orçamentos</li>
+        <li>Relatórios em linguagem simples</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Tudo o que seu negócio precisa para crescer na busca</h2>
+        <p>Do site à autoridade, cada serviço tem um objetivo: gerar contato qualificado.</p>
+      </div>
+      <div class="grid g4">
+        {services.map((s) => (
+          <a class="card" href={`/servicos/${s.slug}/`}>
+            <div class="ico" aria-hidden="true">{s.icon}</div>
+            <h3>{s.name}</h3>
+            <p>{s.short}</p>
+            <span class="more">Saiba mais →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Um método simples, do diagnóstico ao resultado</h2>
+        <p>Você sabe o que será feito, por que e em qual ordem.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Diagnóstico</h3><p>Analisamos site, concorrência e busca local.</p></li>
+        <li><h3>Execução</h3><p>Aplicamos o que traz mais retorno primeiro.</p></li>
+        <li><h3>Impacto</h3><p>Definimos o que esperar em tráfego e contatos.</p></li>
+        <li><h3>Esforço</h3><p>Deixamos claro o que é rápido e o que leva tempo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:center;gap:40px">
+      <div>
+        <h2>Por que escolher a Decola SEO</h2>
+        <ul class="list-check">
+          <li><strong>Site feito para SEO.</strong> Estrutura, velocidade e dados estruturados entram na construção.</li>
+          <li><strong>Sem promessas vazias.</strong> Não garantimos posição. Mostramos o plano e os dados.</li>
+          <li><strong>Conteúdo verdadeiro.</strong> Só publicamos o que o cliente confirma: serviços, regiões e diferenciais.</li>
+          <li><strong>Pronto para a era da IA.</strong> GEO e AEO fazem parte da estratégia.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Autenticidade é o que faz uma marca se destacar</h3>
+        <p>Por isso o seu site fala com a sua voz, mostra o que você realmente faz e não copia o concorrente.</p>
+        <p><a class="btn" href="/sobre/">Conheça a Decola SEO</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+  <Cta />
+</Base>

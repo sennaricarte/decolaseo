@@ -1,0 +1,11 @@
+---
+import { waLink } from '../config';
+const { title = 'Vamos fazer o seu negócio ser encontrado?', text = 'Conte onde você está hoje. Retornamos com um caminho claro e priorizado.', label = 'Pedir diagnóstico', msg } = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <p><a class="btn btn-lg" href={waLink(msg)}>{label}</a> <a class="btn btn-ghost btn-lg" href="/contato/">Ver formas de contato</a></p>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { cases } from '../data/cases';
+import { CASES_PUBLIC } from '../lib/hubs';
+---
+<Base
+  title="Cases e projetos"
+  description="Projetos de sites e SEO desenvolvidos pela Decola SEO para negócios e organizações de diferentes segmentos."
+  noindex={!CASES_PUBLIC}
+  breadcrumbs={[{ name: 'Cases', href: '/cases/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Cases</nav>
+      <h1>Cases e projetos</h1>
+      <p class="lead">Alguns projetos em que atuamos. Cada negócio tem uma estratégia própria.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3">
+        {cases.map((c) => (
+          <article class="card">
+            <span class="tag">{c.work}</span>
+            <h2 style="font-size:1.2rem">{c.name}</h2>
+            <p>{c.segment}{c.city ? ` · ${c.city}` : ''}</p>
+            {c.url && <a class="more" href={c.url} rel="noopener" target="_blank">Ver o site →</a>}
+          </article>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:28px">Resultados de cada projeto são apresentados com dados reais e autorização do cliente.</p>
+    </div>
+  </section>
+  <Cta title="Quer ver o seu negócio aqui?" />
+</Base>

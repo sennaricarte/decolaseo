@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import { posts, pillarIsIndexable } from '../../lib/hubs';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const all = await posts();
+const pillar = all.find((p) => p.data.role === 'pilar');
+const related = all.filter((p) => p.id !== post.id).slice(0, 3);
+const noindex = d.role === 'pilar' && !(await pillarIsIndexable());
+const url = `${SITE.url}/blog/${post.id}/`;
+const fmt = (x: Date) => x.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const schema: object[] = [
+  {
+    '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'pt-BR',
+    datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+];
+if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base
+  title={d.title}
+  description={d.description}
+  ogType="article"
+  noindex={noindex}
+  schema={schema}
+  breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: d.title, href: `/blog/${post.id}/` }]}
+>
+  <section class="page-hero">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › <a href="/blog/">Blog</a></nav>
+      <span class="tag">{d.role === 'pilar' ? 'Guia completo' : d.category}</span>
+      <h1 style="font-size:clamp(1.8rem,4.4vw,2.7rem)">{d.title}</h1>
+      <p class="meta">Por {SITE.author} · Publicado em {fmt(d.pubDate)}{d.updatedDate ? ` · Atualizado em ${fmt(d.updatedDate)}` : ''}</p>
+    </div>
+  </section>
+  <article class="section">
+    <div class="wrap narrow prose">
+      <Content />
+      {d.role === 'spoke' && pillar && (
+        <div class="callout">Leia também o guia completo: <a href={`/blog/${pillar.id}/`}>{pillar.data.title}</a>.</div>
+      )}
+    </div>
+  </article>
+  {d.faq.length > 0 && <Faq items={d.faq} />}
+  {related.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Continue lendo</h2>
+        <div class="grid g3">
+          {related.map((r) => (
+            <a class="card" href={`/blog/${r.id}/`}><h3>{r.data.title}</h3><p>{r.data.description}</p></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <Cta title="Quer aplicar isso no seu negócio?" text="Peça um diagnóstico e receba um plano priorizado por impacto e esforço." />
+</Base>

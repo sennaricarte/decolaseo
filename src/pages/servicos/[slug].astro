@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import { services, serviceBySlug } from '../../data/services';
+import { waLink } from '../../config';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug } }));
+}
+const s = serviceBySlug(Astro.params.slug!);
+const schema = [
+  {
+    '@type': 'Service', name: s.name, description: s.description, serviceType: s.name,
+    provider: { '@id': 'https://decolaseo.com.br/#organization' }, areaServed: { '@type': 'Country', name: 'Brasil' },
+  },
+  { '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base
+  title={s.name}
+  description={s.description}
+  schema={schema}
+  breadcrumbs={[{ name: 'Serviços', href: '/servicos/' }, { name: s.name, href: `/servicos/${s.slug}/` }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › <a href="/servicos/">Serviços</a> › {s.name}</nav>
+      <h1>{s.h1}</h1>
+      <p class="lead">{s.intro}</p>
+      <p><a class="btn btn-lg" href={waLink(`Olá! Quero saber mais sobre: ${s.name}.`)}>Pedir orçamento</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2" style="gap:40px">
+      <div>
+        <h2>Para quem é</h2>
+        <ul class="list-check">{s.forWho.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <div class="callout"><strong>Sem promessas irreais.</strong> Não garantimos posição no Google. Entregamos método, execução e relatórios claros.</div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><h2>O que está incluído</h2></div>
+      <div class="grid g3">
+        {s.deliverables.map((d) => <div class="card"><h3>{d.t}</h3><p>{d.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Como funciona</h2></div>
+      <ol class="steps">
+        {s.process.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={s.faq} />
+  <Cta title={`Quer saber como ${s.name.toLowerCase()} funciona no seu caso?`} msg={`Olá! Quero saber mais sobre: ${s.name}.`} />
+</Base>

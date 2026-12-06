@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { posts } from '../../lib/hubs';
+const all = await posts();
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base
+  title="Blog de SEO para negócios locais"
+  description="Guias práticos de SEO, SEO local, Perfil da Empresa no Google e GEO/AEO para negócios que querem ser encontrados na busca."
+  breadcrumbs={[{ name: 'Blog', href: '/blog/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Blog</nav>
+      <h1>Blog de SEO</h1>
+      <p class="lead">Conteúdo direto ao ponto para quem quer ser encontrado no Google e nas respostas de IA.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid g2">
+      {all.map((p) => (
+        <a class="card" href={`/blog/${p.id}/`}>
+          <span class="tag">{p.data.role === 'pilar' ? 'Guia completo' : p.data.category}</span>
+          <h2 style="font-size:1.25rem">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="meta">{fmt(p.data.pubDate)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

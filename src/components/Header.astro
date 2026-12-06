@@ -1,0 +1,17 @@
+---
+import { NAV, SITE, waLink } from '../config';
+const here = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label={`${SITE.name} - página inicial`}>
+      <img src="/favicon.svg" width="32" height="32" alt="" /> <span>Decola <b>SEO</b></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir menu" />
+    <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+    <nav class="nav" aria-label="Principal">
+      {NAV.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn btn-sm" href={waLink()}>Pedir diagnóstico</a>
+    </nav>
+  </div>
+</header>

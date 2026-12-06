@@ -1,0 +1,30 @@
+---
+import { SITE, NAV, waLink } from '../config';
+import { services } from '../data/services';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid4">
+    <div>
+      <p class="brand-f">Decola <b>SEO</b></p>
+      <p class="muted">{SITE.tagline}.</p>
+      <p><a class="btn btn-sm" href={waLink()}>Pedir diagnóstico</a></p>
+    </div>
+    <div>
+      <h3>Serviços</h3>
+      <ul>{services.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Site</h3>
+      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contato/">Contato</a></li></ul>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul>
+        {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        <li><a href={waLink()}>WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal"><p>© {year} Decola SEO. Todos os direitos reservados.</p></div>
+</footer>
