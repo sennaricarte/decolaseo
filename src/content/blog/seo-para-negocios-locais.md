@@ -69,6 +69,15 @@ Depende do ponto de partida e da concorrência. Entenda em [Quanto tempo o SEO l
 
 Nem sempre é preciso refazer. Veja os critérios em [Quando refazer o site ajuda o SEO](/blog/refazer-site-ajuda-seo/).
 
+## Continue lendo
+
+- [Como aparecer no Google Maps](/blog/como-aparecer-no-google-maps/)
+- [Site ou Instagram: o que o seu negócio precisa](/blog/site-ou-instagram-para-negocio-local/)
+- [Quanto custa criar um site profissional](/blog/quanto-custa-criar-site-profissional/)
+- [Site lento prejudica o SEO?](/blog/site-lento-prejudica-seo/)
+- [O que é backlink e como funciona](/blog/o-que-e-backlink-e-como-funciona/)
+- [Como escolher um consultor de SEO](/blog/como-escolher-consultor-de-seo/)
+
 ## Próximo passo
 
 Peça um diagnóstico. Você recebe um plano claro, com prioridade por impacto e esforço.
