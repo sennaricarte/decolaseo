@@ -2,6 +2,8 @@
 title: "Quando refazer o site ajuda o SEO (e quando prejudica)"
 description: "Refazer o site pode melhorar o SEO ou derrubar o tráfego. Veja quando vale a pena e como evitar perdas na migração."
 pubDate: 2026-12-05
+cover: /blog/refazer-site-ajuda-seo.webp
+coverAlt: "Pessoa usando um notebook com galeria de imagens na tela"
 role: spoke
 category: Sites
 faq:

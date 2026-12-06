@@ -3,6 +3,8 @@ title: "GEO e AEO: como aparecer nas respostas de IA (guia prático)"
 description: "O que são GEO e AEO, o que realmente ajuda seu site a ser citado por ChatGPT e pelo Google, o que ainda é incerto e como medir resultado."
 pubDate: 2026-12-05
 updatedDate: 2026-12-06
+cover: /blog/geo-aeo-respostas-de-ia.webp
+coverAlt: "Pessoa digitando em um notebook com assistente de IA aberto"
 role: spoke
 category: GEO e AEO
 faq:

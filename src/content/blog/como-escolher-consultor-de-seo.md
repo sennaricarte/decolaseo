@@ -3,6 +3,8 @@ title: "Como escolher um consultor de SEO: perguntas e sinais de alerta"
 description: "Saiba o que perguntar, o que exigir no contrato e quais promessas devem acender o alerta antes de contratar um consultor de SEO."
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
+cover: /blog/como-escolher-consultor-de-seo.webp
+coverAlt: "Consultora em reunião com notebook e apresentação na tela"
 role: spoke
 category: Consultoria SEO
 faq:

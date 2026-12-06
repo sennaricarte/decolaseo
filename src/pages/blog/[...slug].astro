@@ -23,7 +23,7 @@ const schema: object[] = [
   {
     '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'pt-BR',
     datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
-    mainEntityOfPage: url, author: { '@type': 'Person', '@id': `${SITE.url}/#senna`, name: SITE.author },
+    mainEntityOfPage: url, ...(d.cover ? { image: `${SITE.url}${d.cover}` } : {}), author: { '@type': 'Person', '@id': `${SITE.url}/#senna`, name: SITE.author },
     publisher: { '@id': `${SITE.url}/#organization` },
   },
 ];
@@ -33,6 +33,7 @@ if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) =>
   title={d.title}
   description={d.description}
   ogType="article"
+  image={d.cover}
   noindex={noindex}
   schema={schema}
   breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: d.title, href: `/blog/${post.id}/` }]}
@@ -47,6 +48,7 @@ if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) =>
   </section>
   <article class="section">
     <div class="wrap narrow prose">
+      {d.cover && <img class="cover" src={d.cover} width="1200" height="630" fetchpriority="high" decoding="async" alt={d.coverAlt ?? d.title} />}
       <Content />
       {d.role === 'spoke' && pillar && (
         <div class="callout">Leia também o guia completo: <a href={`/blog/${pillar.id}/`}>{pillar.data.title}</a>.</div>
@@ -68,7 +70,7 @@ if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) =>
         <h2>Continue lendo</h2>
         <div class="grid g3">
           {related.map((r) => (
-            <a class="card" href={`/blog/${r.id}/`}><h3>{r.data.title}</h3><p>{r.data.description}</p></a>
+            <a class="card" href={`/blog/${r.id}/`}>{r.data.cover && <img class="card-cover" src={r.data.cover} width="1200" height="630" loading="lazy" decoding="async" alt="" />}<h3>{r.data.title}</h3><p>{r.data.description}</p></a>
           ))}
         </div>
       </div>

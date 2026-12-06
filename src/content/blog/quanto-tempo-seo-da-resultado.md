@@ -2,6 +2,8 @@
 title: "Quanto tempo o SEO leva para dar resultado?"
 description: "SEO não tem prazo fixo. Veja o que muda o tempo de resultado e o que esperar nas primeiras semanas e meses de trabalho."
 pubDate: 2026-12-05
+cover: /blog/quanto-tempo-seo-da-resultado.webp
+coverAlt: "Ampulheta com areia caindo sobre uma mesa"
 role: spoke
 category: SEO
 faq:

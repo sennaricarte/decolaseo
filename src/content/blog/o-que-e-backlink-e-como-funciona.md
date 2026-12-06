@@ -2,6 +2,8 @@
 title: "O que é backlink e como ele ajuda o SEO do seu site"
 description: "Entenda o que são backlinks, o que torna um link bom ou ruim e como conseguir links relevantes sem arriscar penalidades do Google."
 pubDate: 2026-12-06
+cover: /blog/o-que-e-backlink-e-como-funciona.webp
+coverAlt: "Peças coloridas de jogo conectadas por linhas, representando uma rede de links"
 role: spoke
 category: Backlinks
 faq:

@@ -3,6 +3,8 @@ title: "Como aparecer no Google Maps: guia para negócios locais"
 description: "Aprenda o que o Google considera para mostrar um negócio no mapa e o passo a passo para ser encontrado por clientes perto de você."
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
+cover: /blog/como-aparecer-no-google-maps.webp
+coverAlt: "Homem na rua usando um aplicativo de mapa no celular"
 role: spoke
 category: SEO local
 faq:

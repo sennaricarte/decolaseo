@@ -2,6 +2,8 @@
 title: "Site ou Instagram: o que o seu negócio local precisa?"
 description: "Instagram atrai atenção, mas o site é seu e aparece no Google. Veja quando usar cada um e como fazer os dois trabalharem juntos."
 pubDate: 2026-12-06
+cover: /blog/site-ou-instagram-para-negocio-local.webp
+coverAlt: "Tela de celular com ícones de aplicativos de redes sociais"
 role: spoke
 category: Criação de sites
 faq:

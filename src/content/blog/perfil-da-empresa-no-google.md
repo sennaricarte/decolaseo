@@ -2,6 +2,8 @@
 title: "Perfil da Empresa no Google: como configurar para atrair clientes"
 description: "Passo a passo para configurar o Perfil da Empresa no Google e aparecer melhor nas buscas e no mapa da sua região."
 pubDate: 2026-12-05
+cover: /blog/perfil-da-empresa-no-google.webp
+coverAlt: "Mãos segurando um celular com mapa de navegação aberto"
 role: spoke
 category: SEO local
 faq:

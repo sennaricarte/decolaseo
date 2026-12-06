@@ -21,6 +21,7 @@ const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 
     <div class="wrap grid g2">
       {all.map((p) => (
         <a class="card" href={`/blog/${p.id}/`}>
+          {p.data.cover && <img class="card-cover" src={p.data.cover} width="1200" height="630" loading="lazy" decoding="async" alt="" />}
           <span class="tag">{p.data.role === 'pilar' ? 'Guia completo' : p.data.category}</span>
           <h2 style="font-size:1.25rem">{p.data.title}</h2>
           <p>{p.data.description}</p>

@@ -3,6 +3,8 @@ title: "Quanto custa criar um site profissional? O que muda o preço"
 description: "Entenda o que define o valor de um site profissional, as diferenças entre os tipos de site, os custos que vêm depois e como comparar orçamentos."
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
+cover: /blog/quanto-custa-criar-site-profissional.webp
+coverAlt: "Celular com calendário sobre mesa de madeira ao lado de um notebook"
 role: spoke
 category: Criação de sites
 faq:

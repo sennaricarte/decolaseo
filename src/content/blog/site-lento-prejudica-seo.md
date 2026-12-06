@@ -2,6 +2,8 @@
 title: "Site lento prejudica o SEO? Core Web Vitals sem complicação"
 description: "Veja como a velocidade afeta o Google e os clientes, o que são Core Web Vitals e como testar o seu site gratuitamente no PageSpeed."
 pubDate: 2026-12-06
+cover: /blog/site-lento-prejudica-seo.webp
+coverAlt: "Mulher usando celular sobre um notebook"
 role: spoke
 category: SEO técnico
 faq:

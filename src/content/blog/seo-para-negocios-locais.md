@@ -2,6 +2,8 @@
 title: "SEO para negócios locais: guia completo para aparecer no Google"
 description: "Entenda como o SEO local funciona e o que fazer para o seu negócio aparecer no Google na sua cidade. Guia prático, em ordem de prioridade."
 pubDate: 2026-12-05
+cover: /blog/seo-para-negocios-locais.webp
+coverAlt: "Clientes em uma mercearia de bairro, com atendente ao fundo"
 role: pilar
 category: SEO local
 faq:
