@@ -14,6 +14,7 @@ ${services.map((s) => `- [${s.name}](${SITE.url}/servicos/${s.slug}/): ${s.descr
 
 ## Páginas
 - [Planos](${SITE.url}/planos/)
+- [Cases](${SITE.url}/cases/)
 - [Sobre](${SITE.url}/sobre/)
 - [Contato](${SITE.url}/contato/)
 

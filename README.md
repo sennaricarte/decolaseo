@@ -12,7 +12,7 @@ Site estático em Astro 5. Sem backend. Deploy na Vercel.
 1. WhatsApp: padrão (11) 96148-5763 em `src/config.ts`. Para trocar, defina `PUBLIC_WHATSAPP` (só dígitos, com DDI). `PUBLIC_EMAIL` é opcional.
 2. `PUBLIC_GTM_ID`: opcional.
 3. Planos (`src/data/plans.ts`): preços estão como "Sob orçamento". Confirme o escopo de cada plano.
-4. Cases (`src/data/cases.ts`): a página fica em noindex e fora do sitemap. Para liberar, confirme a autorização de cada cliente e troque `CASES_PUBLIC` para `true` em `src/lib/noindex.mjs`.
+4. Cases: página pública com 8 sites de clientes (`src/data/cases.ts`). Para esconder, troque `CASES_PUBLIC` para `false` em `src/lib/noindex.mjs`.
 5. Textos de serviços e FAQ: revise prazos e condições. Nada foi inventado, mas confirme o que a Decola realmente oferece.
 6. "Diagnóstico": o texto não diz "gratuito". Ajuste se for gratuito.
 

@@ -1,11 +1,11 @@
-// Exibição pública só depois da autorização de cada cliente. Sem métricas inventadas.
+// Sites de clientes e projetos. Sem métricas de resultado: só entram números confirmados.
 export const cases = [
-  { name: 'Via Italy', segment: 'Alfaiataria bespoke', city: 'São Paulo (SP)', work: 'Site', url: 'https://viaitaly.com.br' },
-  { name: 'Gangorra Audiodescrição', segment: 'Audiodescrição e acessibilidade', city: '', work: 'Site', url: 'https://gangorraaudiodescricao.com.br' },
-  { name: 'Universo Ambiental', segment: 'Limpeza de caixa d’água', city: '', work: 'Site em Astro', url: 'https://limpezadecaixasdagua.eco.br' },
-  { name: 'Paula Viana Nutricionista', segment: 'Nutrição', city: '', work: 'Reconstrução do site em Astro', url: 'https://paulaviananutricionista.com.br' },
-  { name: 'Galfort', segment: 'Estruturas metálicas pré-fabricadas', city: 'São Paulo (SP)', work: 'Recriação do site em Astro', url: 'https://galfort.com.br' },
-  { name: 'Eureka Coworking', segment: 'Coworking', city: '', work: 'Auditoria de SEO', url: 'https://eurekacoworking.com' },
-  { name: 'CEJA Brasil', segment: 'Organização da sociedade civil', city: '', work: 'SEO', url: 'https://cejabrasil.org.br' },
-  { name: 'Uni-Bal Automação', segment: 'Automação e pesagem para usinas de concreto', city: '', work: 'SEO', url: 'https://unibalautomacao.com.br' },
+  { slug: 'deposito-jose-maria-filho', name: 'Depósito José Maria Filho', segment: 'Materiais de construção', city: 'Poá e Suzano (SP)', url: 'https://depositojosemariafilho.com.br' },
+  { slug: 'ceja-brasil', name: 'CEJA Brasil', segment: 'Organização da sociedade civil: jovem aprendiz e inclusão de PCDs', city: 'São Paulo (SP)', url: 'https://cejabrasil.org.br' },
+  { slug: 'instituto-recomecar', name: 'Instituto Recomeçar', segment: 'Organização social de reintegração de egressos', city: '', url: 'https://recomecar360.org' },
+  { slug: 'galfort', name: 'Galfort', segment: 'Estruturas metálicas pré-fabricadas', city: 'Mogi das Cruzes (SP)', url: 'https://galfort.com.br' },
+  { slug: 'instituto-do-bem-estar', name: 'Instituto do Bem-estar', segment: 'Fisioterapia, acupuntura e hidroterapia', city: 'São Caetano do Sul (SP)', url: 'https://ibemestarscs.com.br' },
+  { slug: 'instituto-edson-carius', name: 'Instituto Edson Cariús', segment: 'ONG de esporte, cultura e alimentação', city: 'Cariús (CE)', url: 'https://institutoedsoncarius.org.br' },
+  { slug: 'paula-viana-nutricionista', name: 'Paula Viana Nutricionista', segment: 'Nutrição esportiva e comportamental', city: '', url: 'https://paulaviananutricionista.com.br' },
+  { slug: 'via-italy', name: 'Via Italy', segment: 'Alfaiataria bespoke', city: 'São Paulo (SP)', url: 'https://viaitaly.com.br' },
 ];

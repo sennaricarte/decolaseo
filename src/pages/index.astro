@@ -84,14 +84,24 @@ const schema = [
   </section>
 
   {CASES_PUBLIC && (
-    <section class="section dark">
+    <section class="section">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">Projetos</span><h2>Projetos recentes</h2></div>
+        <div class="section-head">
+          <span class="eyebrow red">Projetos</span>
+          <h2>Sites que já entregamos</h2>
+          <p>Negócios e organizações de segmentos diferentes, cada um com sua estratégia.</p>
+        </div>
         <div class="grid g3">
           {cases.slice(0, 6).map((c) => (
-            <article class="card post-card"><span class="tag">{c.work}</span><h3>{c.name}</h3><p>{c.segment}</p></article>
+            <article class="case">
+              <a class="case-img" href={c.url} target="_blank" rel="noopener" aria-label={`Abrir o site ${c.name}`}>
+                <img src={`/cases/${c.slug}.webp`} width="800" height="500" loading="lazy" alt={`Página inicial do site ${c.name}`} />
+              </a>
+              <div class="case-body"><h3>{c.name}</h3><p>{c.segment}{c.city ? ` · ${c.city}` : ''}</p></div>
+            </article>
           ))}
         </div>
+        <p class="center" style="margin-top:34px"><a class="btn" href="/cases/">Ver todos os cases</a></p>
       </div>
     </section>
   )}

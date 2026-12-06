@@ -1,9 +1,9 @@
 // Fonte única das páginas fora do índice e do sitemap.
-// Cases ficam em noindex até a autorização dos clientes (regra de zero fabricação).
+// Cases públicos (autorizados pelo Senna). Para esconder, volte para false.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const CASES_PUBLIC = false;
+export const CASES_PUBLIC = true;
 
 export function noindexPaths() {
   const list = [];
