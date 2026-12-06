@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cta from '../components/Cta.astro';
 import Faq from '../components/Faq.astro';
 import { services } from '../data/services';
+import AboutSenna from '../components/AboutSenna.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
 import { waLink } from '../config';
+import { posts, CASES_PUBLIC } from '../lib/hubs';
+import { cases } from '../data/cases';
+const latest = (await posts()).slice(0, 3);
 
 const faq = [
   { q: 'A Decola SEO faz o site e o SEO?', a: 'Sim. Criamos o site profissional e fazemos a consultoria de SEO, do diagnóstico à execução e ao relatório mensal.' },
@@ -23,31 +28,36 @@ const schema = [
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Sites profissionais + consultoria de SEO</p>
+      <span class="eyebrow">Decola SEO · por Senna Ricarte</span>
       <h1>Seu negócio <em>encontrado no Google</em> por quem quer contratar.</h1>
-      <p class="lead">Criamos sites rápidos e fazemos SEO completo para negócios locais. Mais visibilidade, mais contatos e menos dependência de anúncio.</p>
+      <p class="lead">Criamos sites profissionais e fazemos SEO completo para negócios locais. Mais visibilidade, mais contatos e menos dependência de anúncio.</p>
       <div class="actions">
         <a class="btn btn-lg" href={waLink()}>Pedir diagnóstico do meu site</a>
         <a class="btn btn-ghost btn-lg" href="/servicos/">Ver serviços</a>
       </div>
       <ul class="checks">
-        <li>SEO técnico desde o primeiro dia</li>
-        <li>Foco em contatos e orçamentos</li>
+        <li>SEO desde 2010</li>
+        <li>Centenas de sites criados</li>
         <li>Relatórios em linguagem simples</li>
       </ul>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="sobre">
+    <div class="wrap"><AboutSenna /></div>
+  </section>
+
+  <section class="section alt">
     <div class="wrap">
       <div class="section-head">
-        <h2>Tudo o que seu negócio precisa para crescer na busca</h2>
+        <span class="eyebrow red">Serviços</span>
+        <h2>Tudo para crescer na busca</h2>
         <p>Do site à autoridade, cada serviço tem um objetivo: gerar contato qualificado.</p>
       </div>
       <div class="grid g4">
         {services.map((s) => (
           <a class="card" href={`/servicos/${s.slug}/`}>
-            <div class="ico" aria-hidden="true">{s.icon}</div>
+            <div class="ico"><Icon name={s.icon} /></div>
             <h3>{s.name}</h3>
             <p>{s.short}</p>
             <span class="more">Saiba mais →</span>
@@ -57,10 +67,11 @@ const schema = [
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Um método simples, do diagnóstico ao resultado</h2>
+        <span class="eyebrow red">Método</span>
+        <h2>Do diagnóstico ao resultado</h2>
         <p>Você sabe o que será feito, por que e em qual ordem.</p>
       </div>
       <ol class="steps">
@@ -72,25 +83,61 @@ const schema = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap grid g2" style="align-items:center;gap:40px">
-      <div>
-        <h2>Por que escolher a Decola SEO</h2>
-        <ul class="list-check">
-          <li><strong>Site feito para SEO.</strong> Estrutura, velocidade e dados estruturados entram na construção.</li>
-          <li><strong>Sem promessas vazias.</strong> Não garantimos posição. Mostramos o plano e os dados.</li>
-          <li><strong>Conteúdo verdadeiro.</strong> Só publicamos o que o cliente confirma: serviços, regiões e diferenciais.</li>
-          <li><strong>Pronto para a era da IA.</strong> GEO e AEO fazem parte da estratégia.</li>
-        </ul>
+  {CASES_PUBLIC && (
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Projetos</span><h2>Projetos recentes</h2></div>
+        <div class="grid g3">
+          {cases.slice(0, 6).map((c) => (
+            <article class="card post-card"><span class="tag">{c.work}</span><h3>{c.name}</h3><p>{c.segment}</p></article>
+          ))}
+        </div>
       </div>
-      <div class="card">
-        <h3>Autenticidade é o que faz uma marca se destacar</h3>
-        <p>Por isso o seu site fala com a sua voz, mostra o que você realmente faz e não copia o concorrente.</p>
-        <p><a class="btn" href="/sobre/">Conheça a Decola SEO</a></p>
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow red">Blog</span>
+          <h2>Últimas do blog</h2>
+          <p>Guias diretos para quem quer ser encontrado no Google e nas respostas de IA.</p>
+        </div>
+        <div class="grid g3">
+          {latest.map((p) => (
+            <a class="card post-card" href={`/blog/${p.id}/`}>
+              <span class="tag">{p.data.role === 'pilar' ? 'Guia completo' : p.data.category}</span>
+              <h3>{p.data.title}</h3>
+              <span class="more" style="color:#fff">Ler mais →</span>
+            </a>
+          ))}
+        </div>
+        <p class="center" style="margin-top:34px"><a class="btn" href="/blog/">Ver todos os artigos</a></p>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <Faq items={faq} />
-  <Cta />
+
+  <section class="section alt" id="contato">
+    <div class="wrap hire">
+      <div>
+        <span class="eyebrow red">Contato</span>
+        <h2>Vamos conversar?</h2>
+        <p class="muted">Conte sobre o seu negócio e o site atual. Respondemos com o melhor caminho para o seu caso.</p>
+        <ContactForm />
+      </div>
+      <aside class="side-card">
+        <img class="logo" src="/logo.png" width="237" height="40" alt="Decola SEO" loading="lazy" />
+        <h3>O que você recebe</h3>
+        <ul class="list-check">
+          <li>Diagnóstico claro do seu cenário</li>
+          <li>Plano priorizado por impacto e esforço</li>
+          <li>Proposta sob medida, sem promessas irreais</li>
+        </ul>
+        <p>Atendimento direto com {'Senna Ricarte'}.</p>
+      </aside>
+    </div>
+  </section>
 </Base>

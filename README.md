@@ -8,6 +8,7 @@ Site estático em Astro 5. Sem backend. Deploy na Vercel.
     npm run dev
 
 ## Antes de publicar (obrigatório)
+0. Foto: coloque sua foto em `public/senna.jpg` (ou .webp/.png), proporção 4:5, ideal 800x1000. Sem ela, a seção Sobre mostra o monograma "SR".
 1. `.env`: preencha `PUBLIC_WHATSAPP` (só dígitos, com DDI e DDD) e `PUBLIC_EMAIL`. Sem isso, o formulário não aparece.
 2. `PUBLIC_GTM_ID`: opcional.
 3. Planos (`src/data/plans.ts`): preços estão como "Sob orçamento". Confirme o escopo de cada plano.

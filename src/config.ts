@@ -23,3 +23,11 @@ export const NAV = [
   { href: '/blog/', label: 'Blog' },
   { href: '/sobre/', label: 'Sobre' },
 ];
+
+export const FOUNDER = {
+  name: 'Senna Ricarte',
+  role: 'Consultor de SEO e fundador da Decola SEO',
+  // Fatos informados pelo próprio Senna.
+  since: '2010',
+  bio: 'Trabalho com SEO desde 2010 e já criei centenas de sites. Também presto consultoria para diversas empresas.',
+};

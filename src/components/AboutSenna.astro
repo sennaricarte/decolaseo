@@ -1,0 +1,32 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { FOUNDER } from '../config';
+const { full = false } = Astro.props as { full?: boolean };
+const exts = ['jpg', 'jpeg', 'webp', 'png'];
+const found = exts.find((e) => existsSync(join(process.cwd(), 'public', `senna.${e}`)));
+const photo = found ? `/senna.${found}` : null;
+---
+<div class="about">
+  <div class="portrait">
+    {photo ? <img src={photo} alt={`${FOUNDER.name}, consultor de SEO`} width="400" height="500" loading="lazy" /> : <span class="mono" aria-hidden="true">S<b>R</b></span>}
+  </div>
+  <div>
+    <span class="eyebrow red">Sobre mim</span>
+    <h2>Olá, eu sou {FOUNDER.name}</h2>
+    <p class="muted">Sou consultor de SEO e fundador da Decola SEO. Trabalho com SEO desde {FOUNDER.since} e já criei centenas de sites. Também presto consultoria para diversas empresas.</p>
+    <p class="muted">Uno SEO técnico, desenvolvimento web e conteúdo para transformar buscas em contatos reais para o seu negócio.</p>
+    <div class="stats">
+      <div class="stat"><strong>Desde {FOUNDER.since}</strong><span>trabalhando com SEO</span></div>
+      <div class="stat"><strong>Centenas</strong><span>de sites criados</span></div>
+      <div class="stat"><strong>Diversas</strong><span>empresas atendidas em consultoria</span></div>
+    </div>
+    <ul class="skills">
+      <li><b>SEO técnico</b> <span>· rastreamento, indexação, velocidade e schema</span></li>
+      <li><b>Criação de sites</b> <span>· sites estáticos e rápidos em Astro</span></li>
+      <li><b>Conteúdo e SEO local</b> <span>· páginas de serviço, blog e Perfil da Empresa</span></li>
+      <li><b>GEO e AEO</b> <span>· presença nas respostas de IA</span></li>
+    </ul>
+    {!full && <a class="btn" href="/sobre/">Conheça a Decola SEO</a>}
+  </div>
+</div>

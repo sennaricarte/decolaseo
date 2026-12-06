@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import { services } from '../../data/services';
+import Icon from '../../components/Icon.astro';
 ---
 <Base
   title="Serviços de criação de sites e SEO"
@@ -19,7 +20,7 @@ import { services } from '../../data/services';
     <div class="wrap grid g2">
       {services.map((s) => (
         <a class="card" href={`/servicos/${s.slug}/`}>
-          <div class="ico" aria-hidden="true">{s.icon}</div>
+          <div class="ico"><Icon name={s.icon} /></div>
           <h2 style="font-size:1.3rem">{s.name}</h2>
           <p>{s.description}</p>
           <span class="more">Ver detalhes →</span>

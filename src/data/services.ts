@@ -12,7 +12,7 @@ export const services: Service[] = [
     short: 'Site rápido, bonito e pronto para ser encontrado no Google.',
     h1: 'Criação de sites profissionais para negócios locais',
     description: 'Criamos sites profissionais rápidos, com SEO técnico desde o primeiro dia e foco em gerar contatos pelo WhatsApp e formulário.',
-    icon: '🖥️',
+    icon: 'site',
     intro: 'Um site profissional precisa fazer duas coisas: passar confiança e gerar contato. Construímos com SEO técnico embutido, não como um extra no fim.',
     forWho: ['Negócios locais que ainda não têm site', 'Empresas com site lento, desatualizado ou que não aparece no Google', 'Quem precisa de um site que receba pedidos de orçamento'],
     deliverables: [
@@ -42,7 +42,7 @@ export const services: Service[] = [
     short: 'Diagnóstico, plano de ação e execução para crescer no Google.',
     h1: 'Consultoria de SEO completa para o seu negócio crescer no Google',
     description: 'Consultoria de SEO com diagnóstico técnico, SEO local, estratégia de conteúdo e plano priorizado por impacto e esforço.',
-    icon: '📈',
+    icon: 'search',
     intro: 'SEO sem prioridade vira lista infinita de tarefas. Trabalhamos com diagnóstico, plano por impacto e esforço, execução e medição mensal.',
     forWho: ['Sites que existem, mas não recebem contatos do Google', 'Negócios que querem aparecer nas buscas da sua cidade e região', 'Empresas que caíram de posição e não sabem o motivo'],
     deliverables: [
@@ -72,7 +72,7 @@ export const services: Service[] = [
     short: 'Links relevantes que aumentam a autoridade do seu site.',
     h1: 'Backlinks e link building para aumentar a autoridade do seu site',
     description: 'Link building com foco em relevância: artigos em portais e sites do mesmo universo do seu negócio, com âncoras naturais.',
-    icon: '🔗',
+    icon: 'link',
     intro: 'Backlink bom é link relevante, em página real, com contexto. Quantidade sem critério não ajuda e pode causar risco.',
     forWho: ['Sites com bom conteúdo que ainda têm pouca autoridade', 'Negócios locais que disputam a mesma busca na cidade', 'Quem já tem a base técnica pronta e quer acelerar'],
     deliverables: [
@@ -100,7 +100,7 @@ export const services: Service[] = [
     short: 'Estrutura e conteúdo para ser citado no ChatGPT e na IA do Google.',
     h1: 'GEO e AEO: faça sua empresa aparecer nas respostas de IA',
     description: 'Otimização para mecanismos generativos: conteúdo claro, dados estruturados e autoridade para ser citado no ChatGPT e nas respostas de IA do Google.',
-    icon: '🤖',
+    icon: 'bot',
     intro: 'Cada vez mais gente pergunta a uma IA antes de ligar para uma empresa. GEO e AEO organizam seu site para ser entendido e citado nessas respostas.',
     forWho: ['Negócios que querem ser lembrados quando a IA responde "quem contratar"', 'Sites com bom conteúdo, mas pouco claro para máquinas', 'Quem já faz SEO e quer cobrir também a busca por IA'],
     deliverables: [

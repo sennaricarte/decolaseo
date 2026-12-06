@@ -1,8 +1,13 @@
 ---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/800.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, waLink } from '../config';
+import { SITE, FOUNDER, waLink } from '../config';
 
 interface Props {
   title: string;
@@ -22,14 +27,16 @@ const org = {
   '@id': `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/og-image.png`,
   description: SITE.description,
   areaServed: { '@type': 'Country', name: 'Brasil' },
   serviceType: ['Criação de sites', 'Consultoria de SEO', 'Link building', 'GEO e AEO'],
-  founder: { '@type': 'Person', name: SITE.author },
+  founder: { '@id': `${SITE.url}/#senna` },
   ...(SITE.email ? { email: SITE.email } : {}),
   ...(SITE.whatsapp ? { telephone: `+${SITE.whatsapp}` } : {}),
 };
+const person = { '@type': 'Person', '@id': `${SITE.url}/#senna`, name: FOUNDER.name, jobTitle: 'Consultor de SEO', description: FOUNDER.bio, url: `${SITE.url}/sobre/`, worksFor: { '@id': `${SITE.url}/#organization` } };
 const site = { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: 'pt-BR', publisher: { '@id': `${SITE.url}/#organization` } };
 const crumbs = breadcrumbs.length
   ? [{
@@ -39,7 +46,7 @@ const crumbs = breadcrumbs.length
       })),
     }]
   : [];
-const graph = { '@context': 'https://schema.org', '@graph': [org, site, ...crumbs, ...schema] };
+const graph = { '@context': 'https://schema.org', '@graph': [org, person, site, ...crumbs, ...schema] };
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -50,15 +57,21 @@ const graph = { '@context': 'https://schema.org', '@graph': [org, site, ...crumb
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0B1220" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0b10" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={`${SITE.url}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${SITE.url}/og-image.png`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     {SITE.gtmId && <script is:inline define:vars={{ id: SITE.gtmId }}>{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',id);`}</script>}
