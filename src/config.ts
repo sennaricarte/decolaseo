@@ -8,6 +8,7 @@ export const SITE = {
   // WhatsApp padrão: (11) 96148-5763. Pode ser sobrescrito por PUBLIC_WHATSAPP.
   whatsapp: (import.meta.env.PUBLIC_WHATSAPP || '5511961485763').replace(/\D/g, ''),
   email: import.meta.env.PUBLIC_EMAIL ?? '',
+  instagram: 'https://www.instagram.com/decolaseo/',
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
   // Mantenha false até cada cliente autorizar a exibição pública do case.
   casesPublic: false,

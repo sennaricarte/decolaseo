@@ -251,3 +251,7 @@ a.post-card:hover .post-bg{transform:scale(1.05)}
 .hero::after{z-index:1}
 .hero .wrap{z-index:2}
 @media (max-width:760px){.hero::before{background:rgba(11,11,16,.88)}}
+
+.site-footer .social{margin-top:14px}
+.site-footer .social a{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.site-footer .social a:hover{color:var(--red)}
