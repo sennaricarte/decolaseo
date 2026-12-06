@@ -32,7 +32,7 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › <a href="/segmentos/">Segmentos</a> › {s.name}</nav>
       <h1>{s.h1}</h1>
       <p class="lead">{s.intro}</p>
-      <p><a class="btn btn-lg" href={waLink(`Olá! Tenho uma ${s.slug === 'ongs-e-institutos' ? 'organização social' : 'clínica ou consultório'} e quero saber mais sobre site e SEO.`)}>Pedir orçamento</a></p>
+      <p><a class="btn btn-lg" href={waLink(`Olá! Tenho ${s.who} e quero saber mais sobre site e SEO.`)}>Pedir orçamento</a></p>
     </div>
   </section>
 
@@ -71,7 +71,7 @@ const schema = [
           <h2>Sites que criamos neste segmento</h2>
           <p>Passe o mouse sobre a imagem para rolar a página.</p>
         </div>
-        <div class="grid g3">
+        <div class="grid g3" style={examples.length < 3 ? `grid-template-columns:repeat(${examples.length},minmax(0,370px));justify-content:center` : undefined}>
           {examples.map((c) => (
             <article class="case">
               <a class="case-img" href={c.url} target="_blank" rel="noopener">

@@ -4,7 +4,7 @@ export type Segment = {
   slug: string; name: string; short: string; title: string; h1: string; description: string;
   intro: string; challenges: string[]; solutions: { t: string; d: string }[];
   structure: { t: string; d: string }[]; caseSlugs: string[];
-  note?: string; faq: { q: string; a: string }[];
+  who: string; note?: string; faq: { q: string; a: string }[];
 };
 
 export const segments: Segment[] = [
@@ -39,6 +39,7 @@ export const segments: Segment[] = [
       { t: 'Blog informativo', d: 'Conteúdo educativo, sem promessa de cura ou resultado.' },
       { t: 'Contato e localização', d: 'Endereço, horário, mapa e WhatsApp.' },
     ],
+    who: 'uma clínica ou consultório',
     caseSlugs: ['instituto-do-bem-estar', 'cure-clinica', 'paula-viana-nutricionista'],
     note: 'Publicidade na área da saúde segue regras dos conselhos profissionais. Confira as normas do seu conselho antes de publicar e evite promessa de resultado ou de cura.',
     faq: [
@@ -81,6 +82,7 @@ export const segments: Segment[] = [
       { t: 'Blog e notícias', d: 'Conteúdo que explica o tema e mostra o dia a dia.' },
       { t: 'Contato', d: 'Canais de atendimento e localização.' },
     ],
+    who: 'uma organização social',
     caseSlugs: ['ceja-brasil', 'instituto-recomecar', 'instituto-edson-carius'],
     faq: [
       { q: 'ONG precisa de site profissional?', a: 'Sim, porque o site é onde parceiros, voluntários e financiadores verificam se a organização é confiável.' },
@@ -88,6 +90,89 @@ export const segments: Segment[] = [
       { q: 'Como uma ONG aparece no Google?', a: 'Com um site claro, conteúdo sobre o tema da causa e um perfil no Google com dados corretos. É um trabalho contínuo.' },
       { q: 'Dá para manter o site sem equipe técnica?', a: 'Sim. Sites estáticos exigem pouca manutenção. Combinamos como atualizar conteúdos e quem cuida de cada parte.' },
       { q: 'Vocês fazem orçamento para organizações sociais?', a: 'Cada projeto é orçado conforme o escopo. Fale com a gente para entender o que se encaixa na sua realidade.' },
+    ],
+  },
+  {
+    slug: 'construcao-e-industria',
+    name: 'Construção e indústria',
+    short: 'Sites e SEO para lojas de materiais, construtoras e indústrias que vendem por orçamento.',
+    title: 'Criação de sites e SEO para construção e indústria',
+    h1: 'Sites e SEO para lojas de materiais, construção e indústria',
+    description: 'Criação de sites e SEO para lojas de materiais de construção, estruturas metálicas e indústrias. Veja sites que já criamos e como gerar pedidos de orçamento.',
+    intro: 'Quem compra material, serviço ou produto industrial compara fornecedores e pede orçamento. O site precisa mostrar o que você vende, onde atende e como pedir preço de forma rápida.',
+    challenges: [
+      'O comprador pesquisa pelo produto e pela cidade antes de falar com qualquer fornecedor.',
+      'O catálogo é grande e difícil de navegar, ou nem existe no site.',
+      'Lojas com várias unidades não deixam claro onde fica cada uma.',
+      'O pedido de orçamento é demorado ou depende de ligar no horário comercial.',
+      'Soluções técnicas ficam sem página própria e não aparecem no Google.',
+    ],
+    solutions: [
+      { t: 'Páginas por produto ou solução', d: 'Cada linha de produto, serviço ou solução ganha uma página clara, com texto próprio e chamada para orçamento.' },
+      { t: 'SEO local por unidade', d: 'Para lojas com mais de um endereço, uma página e um perfil no Google por unidade, com dados corretos.' },
+      { t: 'Orçamento rápido', d: 'Botão de WhatsApp e formulário simples em todas as páginas, inclusive no celular.' },
+      { t: 'Catálogo organizado', d: 'Categorias e listas que ajudam o comprador a achar o item sem precisar ligar.' },
+      { t: 'Credibilidade técnica', d: 'Apresentação de projetos, obras e aplicações realizadas, apenas com informações confirmadas.' },
+      { t: 'Site leve e rápido', d: 'Páginas estáticas, com imagens otimizadas, para funcionar bem em qualquer conexão.' },
+    ],
+    structure: [
+      { t: 'Início', d: 'O que a empresa vende, onde atende e como pedir orçamento.' },
+      { t: 'Produtos, serviços ou soluções', d: 'Uma página por categoria ou solução.' },
+      { t: 'Unidades', d: 'Uma página por endereço, com horário, mapa e telefone.' },
+      { t: 'Projetos e aplicações', d: 'Obras ou trabalhos realizados, com fotos reais.' },
+      { t: 'Perguntas frequentes', d: 'Prazo, formas de entrega, como solicitar proposta.' },
+      { t: 'Blog técnico', d: 'Conteúdo que ensina o comprador a escolher e especificar.' },
+      { t: 'Contato', d: 'WhatsApp, telefone e formulário de orçamento.' },
+    ],
+    who: 'uma empresa de construção ou indústria',
+    caseSlugs: ['deposito-jose-maria-filho', 'galfort'],
+    faq: [
+      { q: 'Loja de materiais de construção precisa de site?', a: 'Sim. O cliente pesquisa produto e cidade antes de ir à loja. O site e o perfil no Google mostram o que você tem e onde fica.' },
+      { q: 'Dá para ter um perfil no Google para cada unidade?', a: 'Sim, quando cada unidade é um local real com atendimento ao público. Cada perfil deve ter dados próprios e corretos.' },
+      { q: 'Indústria precisa de blog?', a: 'Ajuda quando o conteúdo responde dúvidas técnicas de quem compra. Não é obrigatório, e a prioridade são as páginas de solução.' },
+      { q: 'O site vende online ou só gera orçamento?', a: 'Depende do seu modelo. O foco do nosso trabalho é gerar pedidos de orçamento e contatos. Vendas online são avaliadas caso a caso.' },
+      { q: 'Quanto tempo leva para aparecer no Google?', a: 'Depende da concorrência e do ponto de partida. Não existe prazo garantido. Acompanhamos os resultados mês a mês.' },
+    ],
+  },
+  {
+    slug: 'alfaiataria-e-moda-sob-medida',
+    name: 'Alfaiataria e moda sob medida',
+    short: 'Sites e SEO para alfaiatarias e ateliês que vendem serviço sob medida e atendimento personalizado.',
+    title: 'Criação de sites e SEO para alfaiataria e moda sob medida',
+    h1: 'Sites e SEO para alfaiataria e moda sob medida',
+    description: 'Criação de sites e SEO para alfaiatarias e ateliês de moda sob medida. Veja um site que já criamos e como atrair clientes que valorizam atendimento personalizado.',
+    intro: 'Quem busca uma peça sob medida quer ver o trabalho, entender o processo e sentir confiança antes de marcar um horário. O site precisa mostrar qualidade e facilitar o agendamento.',
+    challenges: [
+      'O cliente não entende como funciona o processo, do primeiro contato à entrega.',
+      'Fotos ficam escondidas ou pesadas e deixam o site lento.',
+      'O negócio depende só de indicação e redes sociais.',
+      'O site não diferencia o ateliê de uma loja comum de roupas.',
+      'Agendar uma visita ou prova exige muita conversa.',
+    ],
+    solutions: [
+      { t: 'Portfólio visual e leve', d: 'Galeria de trabalhos com imagens otimizadas, que impressiona sem deixar o site lento.' },
+      { t: 'Processo explicado', d: 'Página que mostra as etapas: conversa inicial, medidas, provas e entrega, em linguagem simples.' },
+      { t: 'SEO local', d: 'Perfil no Google e páginas pensadas para buscas por alfaiataria e roupa sob medida na sua cidade.' },
+      { t: 'Agendamento fácil', d: 'Botão de WhatsApp e formulário para marcar visita ou consultoria, em todas as páginas.' },
+      { t: 'Posicionamento premium', d: 'Textos e identidade que mostram o diferencial do trabalho artesanal e do atendimento exclusivo.' },
+      { t: 'Perguntas respondidas', d: 'Prazos, materiais, ajustes e como começar, em seção de dúvidas com dados estruturados.' },
+    ],
+    structure: [
+      { t: 'Início', d: 'Proposta do ateliê, diferencial e convite para agendar.' },
+      { t: 'Serviços', d: 'Ternos, camisas, noivos, ajustes: uma página para cada.' },
+      { t: 'Como funciona', d: 'As etapas do processo sob medida.' },
+      { t: 'Portfólio', d: 'Trabalhos reais, com fotos de qualidade.' },
+      { t: 'Perguntas frequentes', d: 'Prazos, tecidos, provas e ajustes.' },
+      { t: 'Contato e localização', d: 'Endereço, horário e agendamento por WhatsApp.' },
+    ],
+    who: 'uma alfaiataria ou ateliê de moda sob medida',
+    caseSlugs: ['via-italy'],
+    faq: [
+      { q: 'Alfaiataria precisa de site se já tem Instagram?', a: 'O Instagram mostra o trabalho. O site explica o processo, aparece no Google e dá confiança a quem pesquisa antes de agendar.' },
+      { q: 'Posso mostrar preços no site?', a: 'É uma decisão do negócio. Muitos ateliês preferem apresentar o processo e pedir contato para orçamento personalizado.' },
+      { q: 'Como as fotos afetam a velocidade do site?', a: 'Fotos pesadas deixam o site lento. Por isso, otimizamos as imagens para manter qualidade visual sem prejudicar o carregamento.' },
+      { q: 'O site ajuda a conseguir novos clientes na região?', a: 'Pode ajudar, com SEO local e perfil no Google. Não existe garantia de resultado, e o trabalho é medido ao longo do tempo.' },
+      { q: 'Vocês cuidam das fotos?', a: 'Orientamos a escolha e o tratamento das imagens. A produção das fotos fica com você ou com um fotógrafo.' },
     ],
   },
 ];
