@@ -83,7 +83,7 @@ export const segments: Segment[] = [
       { t: 'Contato', d: 'Canais de atendimento e localização.' },
     ],
     who: 'uma organização social',
-    caseSlugs: ['ceja-brasil', 'instituto-recomecar', 'instituto-edson-carius'],
+    caseSlugs: ['ceja-brasil', 'instituto-recomecar', 'instituto-edson-carius', 'transforma'],
     faq: [
       { q: 'ONG precisa de site profissional?', a: 'Sim, porque o site é onde parceiros, voluntários e financiadores verificam se a organização é confiável.' },
       { q: 'O site ajuda a conseguir doações e parcerias?', a: 'Ajuda ao explicar a causa e facilitar o contato. O resultado depende de vários fatores, e não há garantia de captação.' },
