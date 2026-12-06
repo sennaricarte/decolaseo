@@ -7,5 +7,6 @@ export const cases = [
   { slug: 'instituto-do-bem-estar', name: 'Instituto do Bem-estar', segment: 'Fisioterapia, acupuntura e hidroterapia', city: 'São Caetano do Sul (SP)', url: 'https://ibemestarscs.com.br' },
   { slug: 'instituto-edson-carius', name: 'Instituto Edson Cariús', segment: 'ONG de esporte, cultura e alimentação', city: 'Cariús (CE)', url: 'https://institutoedsoncarius.org.br' },
   { slug: 'paula-viana-nutricionista', name: 'Paula Viana Nutricionista', segment: 'Nutrição esportiva e comportamental', city: '', url: 'https://paulaviananutricionista.com.br' },
+  { slug: 'cure-clinica', name: 'Cure Clínica', segment: 'Tricologia e saúde capilar', city: 'Mogi das Cruzes (SP)', url: 'https://cureclinica.com.br' },
   { slug: 'via-italy', name: 'Via Italy', segment: 'Alfaiataria bespoke', city: 'São Paulo (SP)', url: 'https://viaitaly.com.br' },
 ];
