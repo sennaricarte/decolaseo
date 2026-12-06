@@ -213,7 +213,7 @@ a.card:hover .tag{background:rgba(255,255,255,.2);color:#fff}
 .case-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
 .case:hover .case-img img{transform:scale(1.04)}
 .case-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-.case-body h2{font-size:1.15rem;margin-bottom:.3em}
+.case-body h2,.case-body h3{font-size:1.15rem;margin-bottom:.3em}
 .case-body p{color:var(--muted);font-size:.92rem;margin-bottom:.8em}
 .case-body .more{margin-top:auto;color:var(--red);font-weight:600;font-size:.92rem;text-decoration:none}
 

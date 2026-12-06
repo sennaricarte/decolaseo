@@ -4,11 +4,15 @@ import Cta from '../../components/Cta.astro';
 import Faq from '../../components/Faq.astro';
 import { services, serviceBySlug } from '../../data/services';
 import { waLink } from '../../config';
+import { cases } from '../../data/cases';
+import { CASES_PUBLIC } from '../../lib/hubs';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug } }));
 }
 const s = serviceBySlug(Astro.params.slug!);
+const showCases = s.slug === 'criacao-de-sites' && CASES_PUBLIC;
+const examples = cases.slice(0, 6);
 const schema = [
   {
     '@type': 'Service', name: s.name, description: s.description, serviceType: s.name,
@@ -59,6 +63,33 @@ const schema = [
       </ol>
     </div>
   </section>
+
+  {showCases && (
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Sites que já criamos</h2>
+          <p>Projetos reais de segmentos diferentes. Passe o mouse sobre a imagem para rolar a página.</p>
+        </div>
+        <div class="grid g3">
+          {examples.map((c) => (
+            <article class="case">
+              <a class="case-img" href={c.url} target="_blank" rel="noopener">
+                <div class="browser"><i></i><i></i><i></i><span>{c.url.replace('https://', '')}</span></div>
+                <div class="shot"><img src={`/cases/full/${c.slug}.webp`} width="600" height="2040" loading="lazy" decoding="async" alt={`Página inicial do site ${c.name}`} /></div>
+              </a>
+              <div class="case-body">
+                <h3>{c.name}</h3>
+                <p>{c.segment}{c.city ? ` · ${c.city}` : ''}</p>
+                <a class="more" href={c.url} target="_blank" rel="noopener">Ver o site →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="center" style="margin-top:34px"><a class="btn" href="/cases/">Ver todos os cases</a></p>
+      </div>
+    </section>
+  )}
 
   <Faq items={s.faq} />
   <Cta title={`Quer saber como ${s.name.toLowerCase()} funciona no seu caso?`} msg={`Olá! Quero saber mais sobre: ${s.name}.`} />
