@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { services } from '../data/services';
+import { segments } from '../data/segments';
 import { posts } from '../lib/hubs';
 import { SITE } from '../config';
 
@@ -11,6 +12,9 @@ export const GET: APIRoute = async () => {
 
 ## Serviços
 ${services.map((s) => `- [${s.name}](${SITE.url}/servicos/${s.slug}/): ${s.description}`).join('\n')}
+
+## Segmentos
+${segments.map((s) => `- [${s.name}](${SITE.url}/segmentos/${s.slug}/): ${s.description}`).join('\n')}
 
 ## Páginas
 - [Planos](${SITE.url}/planos/)

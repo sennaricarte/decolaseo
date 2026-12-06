@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { segments } from '../../data/segments';
+---
+<Base
+  title="Segmentos atendidos: sites e SEO por tipo de negócio"
+  description="Criação de sites e SEO para clínicas, profissionais de saúde, ONGs e institutos. Veja como trabalhamos em cada segmento."
+  breadcrumbs={[{ name: 'Segmentos', href: '/segmentos/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Segmentos</nav>
+      <h1>Segmentos atendidos</h1>
+      <p class="lead">Cada tipo de negócio tem um público e uma forma de ser encontrado. Veja como trabalhamos em cada um.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid g2">
+      {segments.map((s) => (
+        <a class="card" href={`/segmentos/${s.slug}/`}>
+          <h2 style="font-size:1.3rem">{s.name}</h2>
+          <p>{s.short}</p>
+          <span class="more">Ver detalhes →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

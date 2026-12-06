@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import { segments, segmentBySlug } from '../../data/segments';
+import { cases } from '../../data/cases';
+import { waLink } from '../../config';
+
+export function getStaticPaths() {
+  return segments.map((s) => ({ params: { slug: s.slug } }));
+}
+const s = segmentBySlug(Astro.params.slug!);
+const examples = s.caseSlugs.map((c) => cases.find((x) => x.slug === c)!).filter(Boolean);
+const url = `https://decolaseo.com.br/segmentos/${s.slug}/`;
+const schema = [
+  {
+    '@type': 'Service', name: s.title, description: s.description, serviceType: 'Criação de sites e SEO',
+    provider: { '@id': 'https://decolaseo.com.br/#organization' }, areaServed: { '@type': 'Country', name: 'Brasil' },
+    audience: { '@type': 'Audience', audienceType: s.name }, url,
+  },
+  { '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base
+  title={s.title}
+  description={s.description}
+  schema={schema}
+  breadcrumbs={[{ name: 'Segmentos', href: '/segmentos/' }, { name: s.name, href: `/segmentos/${s.slug}/` }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › <a href="/segmentos/">Segmentos</a> › {s.name}</nav>
+      <h1>{s.h1}</h1>
+      <p class="lead">{s.intro}</p>
+      <p><a class="btn btn-lg" href={waLink(`Olá! Tenho uma ${s.slug === 'ongs-e-institutos' ? 'organização social' : 'clínica ou consultório'} e quero saber mais sobre site e SEO.`)}>Pedir orçamento</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2" style="gap:40px">
+      <div>
+        <h2>Desafios comuns</h2>
+        <ul class="list-check">{s.challenges.map((c) => <li>{c}</li>)}</ul>
+      </div>
+      <div class="callout"><strong>Sem promessas irreais.</strong> Não garantimos posição no Google nem resultados. Entregamos método, execução e relatórios claros.{s.note ? ` ${s.note}` : ''}</div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><h2>O que um site e SEO bem feitos resolvem</h2></div>
+      <div class="grid g3">
+        {s.solutions.map((d) => <div class="card"><h3>{d.t}</h3><p>{d.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Estrutura de site que recomendamos</h2></div>
+      <ol class="steps">
+        {s.structure.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {examples.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Sites que criamos neste segmento</h2>
+          <p>Passe o mouse sobre a imagem para rolar a página.</p>
+        </div>
+        <div class="grid g3">
+          {examples.map((c) => (
+            <article class="case">
+              <a class="case-img" href={c.url} target="_blank" rel="noopener">
+                <div class="browser"><i></i><i></i><i></i><span>{c.url.replace('https://', '')}</span></div>
+                <div class="shot"><img src={`/cases/full/${c.slug}.webp`} width="600" height="2040" loading="lazy" decoding="async" alt={`Página inicial do site ${c.name}`} /></div>
+              </a>
+              <div class="case-body">
+                <h3>{c.name}</h3>
+                <p>{c.segment}{c.city ? ` · ${c.city}` : ''}</p>
+                <a class="more" href={c.url} target="_blank" rel="noopener">Ver o site →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="center" style="margin-top:34px"><a class="btn" href="/cases/">Ver todos os cases</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Serviços que usamos neste segmento</h2>
+      <ul class="list-check">
+        <li><a href="/servicos/criacao-de-sites/">Criação de sites profissionais</a></li>
+        <li><a href="/servicos/consultoria-seo/">Consultoria de SEO</a></li>
+        <li><a href="/servicos/backlinks/">Backlinks e link building</a></li>
+        <li><a href="/servicos/geo-aeo/">GEO e AEO: aparecer na IA</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={s.faq} />
+  <Cta title={`Quer um site que funcione para ${s.name.toLowerCase()}?`} msg={`Olá! Quero saber mais sobre site e SEO para ${s.name.toLowerCase()}.`} />
+</Base>
