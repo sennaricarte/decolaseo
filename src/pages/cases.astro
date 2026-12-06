@@ -19,7 +19,7 @@ const schema = [{
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Cases</nav>
       <h1>Cases e projetos</h1>
-      <p class="lead">Sites de clientes de diferentes segmentos. Cada negócio recebe uma estratégia própria.</p>
+      <p class="lead">Sites de clientes de diferentes segmentos. Passe o mouse sobre a imagem para rolar a página.</p>
     </div>
   </section>
   <section class="section">
@@ -28,7 +28,8 @@ const schema = [{
         {cases.map((c) => (
           <article class="case">
             <a class="case-img" href={c.url} target="_blank" rel="noopener" aria-label={`Abrir o site ${c.name}`}>
-              <img src={`/cases/${c.slug}.webp`} width="800" height="500" loading="lazy" alt={`Página inicial do site ${c.name}`} />
+              <div class="browser"><i></i><i></i><i></i><span>{c.url.replace('https://', '')}</span></div>
+              <div class="shot"><img src={`/cases/full/${c.slug}.webp`} width="720" height="2447" loading="lazy" decoding="async" alt={`Página inicial do site ${c.name}`} /></div>
             </a>
             <div class="case-body">
               <h2>{c.name}</h2>

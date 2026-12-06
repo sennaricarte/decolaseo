@@ -216,3 +216,17 @@ a.card:hover .tag{background:rgba(255,255,255,.2);color:#fff}
 .case-body h2{font-size:1.15rem;margin-bottom:.3em}
 .case-body p{color:var(--muted);font-size:.92rem;margin-bottom:.8em}
 .case-body .more{margin-top:auto;color:var(--red);font-weight:600;font-size:.92rem;text-decoration:none}
+
+/* case browser preview */
+.case-img{aspect-ratio:auto!important;background:#fff}
+.browser{display:flex;align-items:center;gap:6px;padding:0 12px;height:30px;background:#eceef5;border-bottom:1px solid var(--line)}
+.browser i{width:9px;height:9px;border-radius:50%;background:#cfd2e0;display:block}
+.browser i:nth-child(1){background:#ff6058}.browser i:nth-child(2){background:#ffbd2e}.browser i:nth-child(3){background:#28c940}
+.browser span{margin-left:8px;flex:1;background:#fff;border-radius:6px;font-size:.72rem;line-height:20px;padding:0 10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{height:250px;overflow:hidden;position:relative;background:var(--soft)}
+.shot img{width:100%;height:auto;object-fit:initial;object-position:initial;display:block;transform:translateY(0);transition:transform 7s cubic-bezier(.4,0,.2,1)}
+.case:hover .shot img{transform:translateY(calc(-100% + 250px))}
+.case:hover .case-img img{transform:translateY(calc(-100% + 250px))}
+@media(hover:none){.case:hover .shot img{transform:none}}
+@media(prefers-reduced-motion:reduce){.case:hover .shot img{transform:none}}
+.case-img,.case-img:hover{text-decoration:none}
