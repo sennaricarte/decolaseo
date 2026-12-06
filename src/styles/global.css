@@ -245,3 +245,9 @@ a.card:hover .tag{background:rgba(255,255,255,.2);color:#fff}
 .post-card > .post-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .post-card.has-cover::before{top:0;right:0;bottom:0;left:0;width:auto;height:auto;aspect-ratio:auto;border-radius:0;z-index:1;background:linear-gradient(180deg,rgba(11,11,16,.6) 0%,rgba(11,11,16,.3) 50%,rgba(11,11,16,.85) 100%)}
 a.post-card:hover .post-bg{transform:scale(1.05)}
+
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0}
+.hero::before{top:0;left:0;right:auto;bottom:auto;width:100%;height:100%;border-radius:0;z-index:1;background:linear-gradient(90deg,rgba(11,11,16,.95) 0%,rgba(11,11,16,.86) 45%,rgba(11,11,16,.5) 100%)}
+.hero::after{z-index:1}
+.hero .wrap{z-index:2}
+@media (max-width:760px){.hero::before{background:rgba(11,11,16,.88)}}
