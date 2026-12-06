@@ -231,3 +231,9 @@ a.card:hover .tag{background:rgba(255,255,255,.2);color:#fff}
 @media(prefers-reduced-motion:reduce){.case:hover .shot img{transform:none}}
 .case-img,.case-img:hover{text-decoration:none}
 .side-card .side-title{color:#fff;font-size:1.3rem;font-weight:600}
+
+.author-box{display:flex;gap:18px;align-items:flex-start;margin-top:2.4em;padding:20px 22px;background:var(--soft);border-radius:var(--radius)}
+.author-box img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.author-box strong{display:block}
+.author-box span{display:block;color:var(--muted);font-size:.88rem;margin-bottom:.4em}
+.author-box p{margin:0;font-size:.94rem}

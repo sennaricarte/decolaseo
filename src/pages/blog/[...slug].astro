@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import Faq from '../../components/Faq.astro';
 import { posts, pillarIsIndexable } from '../../lib/hubs';
-import { SITE } from '../../config';
+import { SITE, FOUNDER } from '../../config';
 
 export async function getStaticPaths() {
   const all = await posts();
@@ -23,7 +23,7 @@ const schema: object[] = [
   {
     '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'pt-BR',
     datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
-    mainEntityOfPage: url, author: { '@type': 'Person', name: SITE.author },
+    mainEntityOfPage: url, author: { '@type': 'Person', '@id': `${SITE.url}/#senna`, name: SITE.author },
     publisher: { '@id': `${SITE.url}/#organization` },
   },
 ];
@@ -51,6 +51,14 @@ if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) =>
       {d.role === 'spoke' && pillar && (
         <div class="callout">Leia também o guia completo: <a href={`/blog/${pillar.id}/`}>{pillar.data.title}</a>.</div>
       )}
+      <aside class="author-box" aria-label="Sobre o autor">
+        <img src="/senna.jpg" width="72" height="72" loading="lazy" decoding="async" alt={`Foto de ${FOUNDER.name}`} />
+        <div>
+          <strong>{FOUNDER.name}</strong>
+          <span>{FOUNDER.role}</span>
+          <p>{FOUNDER.bio} <a href="/sobre/">Conheça a Decola SEO</a>.</p>
+        </div>
+      </aside>
     </div>
   </article>
   {d.faq.length > 0 && <Faq items={d.faq} />}
