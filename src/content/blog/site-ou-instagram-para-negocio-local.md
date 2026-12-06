@@ -58,3 +58,5 @@ faq:
 - Quer vender de forma estável: **os dois, com o site como base**.
 
 Conheça nosso serviço de [criação de sites profissionais](/servicos/criacao-de-sites/).
+
+Trabalha com moda ou ateliê? Veja o [site para alfaiataria e moda sob medida](/segmentos/alfaiataria-e-moda-sob-medida/).

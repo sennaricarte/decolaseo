@@ -58,3 +58,5 @@ Teste também a página de serviços e de contato, não só a home.
 Se o site depende de um tema pesado e de muitos plugins, ajustar pode custar mais do que reconstruir. Veja [quando refazer o site ajuda o SEO](/blog/refazer-site-ajuda-seo/).
 
 Nosso padrão é entregar sites leves e testados no celular. Conheça o serviço de [criação de sites](/servicos/criacao-de-sites/).
+
+Para lojas e indústrias com catálogo grande, veja o [site para construção e indústria](/segmentos/construcao-e-industria/).

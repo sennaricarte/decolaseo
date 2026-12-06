@@ -43,3 +43,5 @@ Compare impressões, cliques e posição média no Search Console. Veja também 
 4. Ganhe links relevantes.
 
 Veja o panorama completo no [guia de SEO para negócios locais](/blog/seo-para-negocios-locais/).
+
+Veja o caminho para [clínicas e saúde](/segmentos/clinicas-e-saude/) e para [ONGs e institutos](/segmentos/ongs-e-institutos/).

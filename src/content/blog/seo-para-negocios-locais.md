@@ -83,3 +83,5 @@ Nem sempre é preciso refazer. Veja os critérios em [Quando refazer o site ajud
 ## Próximo passo
 
 Peça um diagnóstico. Você recebe um plano claro, com prioridade por impacto e esforço.
+
+Veja como aplicamos isso em cada ramo na página de [segmentos que atendemos](/segmentos/).

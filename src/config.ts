@@ -18,6 +18,7 @@ export const waLink = (msg = 'Olá! Quero um diagnóstico de SEO para o meu neg�
 
 export const NAV = [
   { href: '/servicos/', label: 'Serviços' },
+  { href: '/segmentos/', label: 'Segmentos' },
   { href: '/planos/', label: 'Planos' },
   { href: '/cases/', label: 'Cases' },
   { href: '/blog/', label: 'Blog' },

@@ -44,3 +44,5 @@ faq:
 Coloque o link do perfil no rodapé e na página de contato do site. No site, use dados estruturados do tipo LocalBusiness quando houver endereço público. Para negócios sem endereço de atendimento ao público, adapte o modelo conforme as regras do Google.
 
 Veja o contexto geral no [guia de SEO para negócios locais](/blog/seo-para-negocios-locais/).
+
+Atende clínica ou consultório? Veja o [site e SEO para clínicas e saúde](/segmentos/clinicas-e-saude/).

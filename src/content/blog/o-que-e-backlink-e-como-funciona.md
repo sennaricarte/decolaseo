@@ -58,3 +58,5 @@ O Google chama isso de esquema de links. Pode reduzir o desempenho do site.
 No Search Console, veja o relatório de links. Observe se os domínios que linkam são relevantes e se o tráfego orgânico cresce junto.
 
 Backlinks funcionam melhor com [SEO local bem feito](/blog/seo-para-negocios-locais/). Veja como trabalhamos em [backlinks e link building](/servicos/backlinks/).
+
+Para ONGs e institutos, veja o [site e SEO para ONGs](/segmentos/ongs-e-institutos/).

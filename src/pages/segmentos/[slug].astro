@@ -5,11 +5,21 @@ import Faq from '../../components/Faq.astro';
 import { segments, segmentBySlug } from '../../data/segments';
 import { cases } from '../../data/cases';
 import { waLink } from '../../config';
+import { getCollection } from 'astro:content';
+
+const related: Record<string,string[]> = {
+  'clinicas-e-saude': ['perfil-da-empresa-no-google','como-aparecer-no-google-maps','quanto-tempo-seo-da-resultado'],
+  'ongs-e-institutos': ['seo-para-negocios-locais','o-que-e-backlink-e-como-funciona','quanto-custa-criar-site-profissional'],
+  'construcao-e-industria': ['como-aparecer-no-google-maps','site-lento-prejudica-seo','perfil-da-empresa-no-google'],
+  'alfaiataria-e-moda-sob-medida': ['site-ou-instagram-para-negocio-local','refazer-site-ajuda-seo','quanto-custa-criar-site-profissional'],
+};
+const allPosts = await getCollection('blog');
 
 export function getStaticPaths() {
   return segments.map((s) => ({ params: { slug: s.slug } }));
 }
 const s = segmentBySlug(Astro.params.slug!);
+const posts = (related[Astro.params.slug!] ?? []).map((id) => allPosts.find((p) => p.id === id)).filter(Boolean);
 const examples = s.caseSlugs.map((c) => cases.find((x) => x.slug === c)!).filter(Boolean);
 const url = `https://decolaseo.com.br/segmentos/${s.slug}/`;
 const schema = [
@@ -102,6 +112,17 @@ const schema = [
       </ul>
     </div>
   </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap narrow">
+        <h2>Leia também no blog</h2>
+        <ul class="list-check">
+          {posts.map((p) => <li><a href={`/blog/${p!.id}/`}>{p!.data.title}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <Faq items={s.faq} />
   <Cta title={`Quer um site que funcione para ${s.name.toLowerCase()}?`} msg={`Olá! Quero saber mais sobre site e SEO para ${s.name.toLowerCase()}.`} />
