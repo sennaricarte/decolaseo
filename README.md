@@ -8,8 +8,8 @@ Site estático em Astro 5. Sem backend. Deploy na Vercel.
     npm run dev
 
 ## Antes de publicar (obrigatório)
-0. Foto: coloque sua foto em `public/senna.jpg` (ou .webp/.png), proporção 4:5, ideal 800x1000. Sem ela, a seção Sobre mostra o monograma "SR".
-1. `.env`: preencha `PUBLIC_WHATSAPP` (só dígitos, com DDI e DDD) e `PUBLIC_EMAIL`. Sem isso, o formulário não aparece.
+0. Foto: já está em `public/senna.jpg`. Para trocar, substitua o arquivo (proporção 4:5).
+1. WhatsApp: padrão (11) 96148-5763 em `src/config.ts`. Para trocar, defina `PUBLIC_WHATSAPP` (só dígitos, com DDI). `PUBLIC_EMAIL` é opcional.
 2. `PUBLIC_GTM_ID`: opcional.
 3. Planos (`src/data/plans.ts`): preços estão como "Sob orçamento". Confirme o escopo de cada plano.
 4. Cases (`src/data/cases.ts`): a página fica em noindex e fora do sitemap. Para liberar, confirme a autorização de cada cliente e troque `CASES_PUBLIC` para `true` em `src/lib/noindex.mjs`.

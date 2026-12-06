@@ -5,8 +5,8 @@ export const SITE = {
   description:
     'A Decola SEO cria sites profissionais e faz consultoria de SEO para negócios locais aparecerem no Google e nas respostas de IA.',
   author: 'Senna Ricarte',
-  // Preencha via .env (PUBLIC_WHATSAPP / PUBLIC_EMAIL). Nada é inventado aqui.
-  whatsapp: (import.meta.env.PUBLIC_WHATSAPP ?? '').replace(/\D/g, ''),
+  // WhatsApp padrão: (11) 96148-5763. Pode ser sobrescrito por PUBLIC_WHATSAPP.
+  whatsapp: (import.meta.env.PUBLIC_WHATSAPP || '5511961485763').replace(/\D/g, ''),
   email: import.meta.env.PUBLIC_EMAIL ?? '',
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
   // Mantenha false até cada cliente autorizar a exibição pública do case.
