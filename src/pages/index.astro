@@ -94,7 +94,7 @@ const schema = [
         <div class="grid g3">
           {cases.slice(0, 6).map((c) => (
             <article class="case">
-              <a class="case-img" href={c.url} target="_blank" rel="noopener" aria-label={`Abrir o site ${c.name}`}>
+              <a class="case-img" href={c.url} target="_blank" rel="noopener" aria-label={`${c.name}: abrir o site`}>
                 <img src={`/cases/${c.slug}.webp`} width="800" height="500" loading="lazy" alt={`Página inicial do site ${c.name}`} />
               </a>
               <div class="case-body"><h3>{c.name}</h3><p>{c.segment}{c.city ? ` · ${c.city}` : ''}</p></div>
@@ -139,7 +139,7 @@ const schema = [
         <ContactForm />
       </div>
       <aside class="side-card">
-        <img class="logo" src="/logo.png" width="237" height="40" alt="Decola SEO" loading="lazy" />
+        <img class="logo" src="/logo.webp" width="237" height="40" alt="Decola SEO" loading="lazy" />
         <h3>O que você recebe</h3>
         <ul class="list-check">
           <li>Diagnóstico claro do seu cenário</li>

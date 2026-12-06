@@ -25,11 +25,11 @@ const schema = [{
   <section class="section">
     <div class="wrap">
       <div class="grid g3">
-        {cases.map((c) => (
+        {cases.map((c, i) => (
           <article class="case">
-            <a class="case-img" href={c.url} target="_blank" rel="noopener" aria-label={`Abrir o site ${c.name}`}>
+            <a class="case-img" href={c.url} target="_blank" rel="noopener">
               <div class="browser"><i></i><i></i><i></i><span>{c.url.replace('https://', '')}</span></div>
-              <div class="shot"><img src={`/cases/full/${c.slug}.webp`} width="720" height="2447" loading="lazy" decoding="async" alt={`Página inicial do site ${c.name}`} /></div>
+              <div class="shot"><img src={`/cases/full/${c.slug}.webp`} width="600" height="2040" loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" alt={`Página inicial do site ${c.name}`} /></div>
             </a>
             <div class="case-body">
               <h2>{c.name}</h2>
