@@ -46,6 +46,24 @@ const schema = [
     </div>
   </section>
 
+  {s.split && (
+    <section class="section dark-band">
+      <div class="wrap">
+        <div class="section-head"><h2>{s.split.title}</h2></div>
+        <div class="grid g2 split">
+          <div class="split-col">
+            <h3>{s.split.left.h}</h3>
+            <ul class="list-check">{s.split.left.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+          <div class="split-col">
+            <h3>{s.split.right.h}</h3>
+            <ul class="list-check">{s.split.right.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section alt">
     <div class="wrap">
       <div class="section-head"><h2>O que está incluído</h2></div>
@@ -58,7 +76,7 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2>Como funciona</h2></div>
-      <ol class="steps">
+      <ol class={`steps${s.process.length % 3 === 0 ? ' steps-3' : ''}`}>
         {s.process.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
       </ol>
     </div>

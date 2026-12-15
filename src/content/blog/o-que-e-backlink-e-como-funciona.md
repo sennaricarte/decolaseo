@@ -94,4 +94,4 @@ Link é uma parte do trabalho. Sem base técnica e conteúdo, o resultado é lim
 - Evite redes de links, âncoras repetidas e promessas de posição.
 - Prepare o site antes de buscar links.
 
-Para ONGs e institutos, veja o [site e SEO para ONGs](/segmentos/ongs-e-institutos/). Conheça também o serviço de [backlinks e link building](/servicos/backlinks/) da Decola SEO.
+Para ONGs e institutos, veja o [site e SEO para ONGs](/segmentos/ongs-e-institutos/). Se quiser uma estratégia completa, conheça a [curadoria de backlinks](/servicos/curadoria-de-backlinks/) da Decola SEO. Ela começa pela análise dos seus links e da concorrência e vai até o contato com os sites. Veja também o serviço de [backlinks e link building](/servicos/backlinks/).

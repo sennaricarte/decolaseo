@@ -44,6 +44,29 @@ const schema = [
     </div>
   </section>
 
+  <section class="section featured" id="curadoria">
+    <div class="wrap">
+      <div class="featured-card">
+        <div class="featured-main">
+          <span class="eyebrow">Novo serviço</span>
+          <h2>Curadoria de backlinks</h2>
+          <p>Antes de buscar links, fazemos a pesquisa. Analisamos o perfil de backlinks do seu site, estudamos a concorrência e verificamos como você está posicionado no Google. Com isso, definimos quantos links você precisa e quais são os mais estratégicos.</p>
+          <p>Depois, entramos em contato com os sites relevantes, falamos com os publishers e propomos matérias, textos e conteúdos com o seu link. Da estratégia ao contato, a curadoria é completa.</p>
+          <div class="actions">
+            <a class="btn btn-lg" href="/servicos/curadoria-de-backlinks/">Conhecer a curadoria</a>
+            <a class="btn btn-ghost btn-lg" href={waLink('Olá! Quero saber mais sobre a curadoria de backlinks.')}>Falar no WhatsApp</a>
+          </div>
+        </div>
+        <ol class="featured-steps">
+          <li><strong>Pesquisa</strong><span>Perfil de links atual, concorrência e posição no Google</span></li>
+          <li><strong>Estratégia</strong><span>Quantos backlinks e quais são os mais estratégicos</span></li>
+          <li><strong>Contato</strong><span>Conversa com os publishers dos sites relevantes</span></li>
+          <li><strong>Publicação</strong><span>Matéria, texto ou conteúdo com o link, e relatório final</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="sobre">
     <div class="wrap"><AboutSenna /></div>
   </section>
@@ -56,7 +79,7 @@ const schema = [
         <p>Do site à autoridade, cada serviço tem um objetivo: gerar contato qualificado.</p>
       </div>
       <div class="grid g4">
-        {services.map((s) => (
+        {services.filter((s) => !s.featured).map((s) => (
           <a class="card" href={`/servicos/${s.slug}/`}>
             <div class="ico"><Icon name={s.icon} /></div>
             <h3>{s.name}</h3>

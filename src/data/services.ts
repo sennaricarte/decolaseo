@@ -3,6 +3,8 @@ export type Service = {
   intro: string; forWho: string[]; deliverables: { t: string; d: string }[];
   process: { t: string; d: string }[]; faq: { q: string; a: string }[];
   icon: string;
+  featured?: boolean;
+  split?: { title: string; left: { h: string; items: string[] }; right: { h: string; items: string[] } };
 };
 
 export const services: Service[] = [
@@ -92,6 +94,71 @@ export const services: Service[] = [
       { q: 'Backlink resolve sozinho?', a: 'Não. Ele funciona melhor com site tecnicamente correto e páginas bem escritas.' },
       { q: 'Vocês usam redes de links automáticas?', a: 'Não. Trabalhamos com artigos reais, em contexto e com revisão.' },
       { q: 'Posso escolher a âncora?', a: 'Sim. Orientamos a escolha para manter o perfil de links natural.' },
+      { q: 'Vocês fazem a estratégia antes de publicar?', a: 'Sim, na curadoria de backlinks: pesquisa de links, concorrência e posição no Google, mais o contato com os publishers.' },
+    ],
+  },
+  {
+    slug: 'curadoria-de-backlinks',
+    name: 'Curadoria de backlinks',
+    short: 'Estratégia de links baseada em pesquisa e contato direto com sites relevantes.',
+    h1: 'Curadoria de backlinks: estratégia e aquisição de links relevantes para o seu site',
+    description: 'Analisamos seus links, a concorrência e sua posição no Google, definimos quantos backlinks você precisa e falamos com os sites que podem linkar para você.',
+    icon: 'link',
+    featured: true,
+    intro: 'Backlink sem critério não ajuda. A curadoria começa pela pesquisa: o perfil de links do seu site, a concorrência e a sua posição no Google. Depois, definimos a estratégia e falamos com os sites que podem linkar para você.',
+    forWho: [
+      'Sites com bom conteúdo que travaram na busca e enfrentam concorrentes com mais links',
+      'Negócios que já compraram links sem estratégia e não sabem se ajudou',
+      'Quem não sabe quantos backlinks precisa nem quais são os mais importantes',
+      'Quem não tem tempo nem contatos para falar com os responsáveis pelos sites',
+    ],
+    split: {
+      title: 'Da pesquisa ao link publicado',
+      left: {
+        h: 'Primeiro, a pesquisa',
+        items: [
+          'Perfil de backlinks que o seu site tem hoje',
+          'Estudo dos concorrentes que aparecem no Google',
+          'Posição atual do seu site nas buscas que importam',
+          'Quantos backlinks você precisa, com base nessa análise',
+          'Quais links são os mais estratégicos para o seu caso',
+        ],
+      },
+      right: {
+        h: 'Depois, o contato',
+        items: [
+          'Seleção dos sites e portais mais relevantes para o seu segmento',
+          'Contato direto com os publishers desses sites',
+          'Proposta de matéria, texto ou conteúdo com o seu link',
+          'Intermediação da negociação até a publicação',
+          'Relatório com a URL, a âncora e o destino de cada link',
+        ],
+      },
+    },
+    deliverables: [
+      { t: 'Auditoria do perfil de links', d: 'Mapeamos quem já aponta para o seu site, quais páginas recebem links, quais âncoras são usadas e quais links merecem atenção.' },
+      { t: 'Estudo da concorrência', d: 'Analisamos os links de quem aparece no Google para os seus termos e onde eles conseguem links que você ainda não tem.' },
+      { t: 'Diagnóstico de posicionamento', d: 'Verificamos páginas, termos e posições atuais, com dados do Search Console e de ferramentas de SEO, para saber onde um link tem mais efeito.' },
+      { t: 'Meta de links', d: 'Estimamos quantos links o seu site precisa e em que ritmo adquiri-los. É uma estimativa baseada na análise, não uma garantia.' },
+      { t: 'Lista de alvos estratégicos', d: 'Priorizamos sites e páginas por relevância, qualidade e potencial. Você aprova a lista antes de qualquer contato.' },
+      { t: 'Contato com publishers', d: 'Falamos com os responsáveis pelos sites e propomos matérias, textos e conteúdos que comportem o seu link, com contexto.' },
+    ],
+    process: [
+      { t: 'Diagnóstico', d: 'Analisamos o perfil de links atual e a posição do seu site no Google.' },
+      { t: 'Concorrência', d: 'Comparamos o seu site com os concorrentes que aparecem nas buscas importantes.' },
+      { t: 'Estratégia', d: 'Definimos quantos links, para quais páginas, com quais âncoras e em que ritmo.' },
+      { t: 'Prospecção', d: 'Montamos a lista de sites relevantes e você aprova os alvos.' },
+      { t: 'Contato e negociação', d: 'Falamos com os publishers e propomos a matéria, o texto ou o conteúdo.' },
+      { t: 'Publicação e relatório', d: 'Acompanhamos até o link entrar no ar e entregamos o relatório dos links publicados.' },
+    ],
+    faq: [
+      { q: 'Qual a diferença entre a curadoria e o serviço de backlinks e link building?', a: 'A curadoria começa pela pesquisa e pela estratégia e inclui o contato com os publishers. O serviço de link building foca em produzir e publicar artigos quando a estratégia já está definida.' },
+      { q: 'Vocês garantem que o site vai subir no Google?', a: 'Não. Ninguém controla o Google. Entregamos análise, estratégia e execução, e acompanhamos o efeito junto com as outras melhorias do site.' },
+      { q: 'Como vocês definem quantos backlinks eu preciso?', a: 'Comparamos o seu perfil de links com o dos concorrentes que aparecem no Google para os seus termos. O número é uma estimativa, revisada conforme os resultados.' },
+      { q: 'Os links são pagos?', a: 'Cada site tem a sua política. Alguns publicam parcerias de conteúdo e outros cobram pela publicação. Informamos as condições antes de publicar e seguimos as diretrizes do Google, incluindo a marcação de links patrocinados quando for o caso.' },
+      { q: 'Posso escolher os sites e as âncoras?', a: 'Sim. Você aprova a lista de sites antes do contato e orientamos a escolha das âncoras para manter o perfil de links natural.' },
+      { q: 'E se um site recusar a proposta?', a: 'Isso pode acontecer, porque a decisão é do publisher. Nesse caso, seguimos para o próximo alvo da lista aprovada.' },
+      { q: 'Preciso dar acesso ao Search Console?', a: 'É recomendável, porque os dados são mais precisos. Sem o acesso, trabalhamos com ferramentas de SEO, que usam estimativas.' },
     ],
   },
   {
