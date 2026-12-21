@@ -7,13 +7,19 @@ export const SITE = {
   author: 'Senna Ricarte',
   // WhatsApp padrão: (11) 96148-5763. Pode ser sobrescrito por PUBLIC_WHATSAPP.
   whatsapp: (import.meta.env.PUBLIC_WHATSAPP || '5511961485763').replace(/\D/g, ''),
-  email: import.meta.env.PUBLIC_EMAIL ?? '',
+  // E-mail oficial padrão; pode ser sobrescrito por PUBLIC_EMAIL.
+  email: import.meta.env.PUBLIC_EMAIL || 'senna.decolaseo@gmail.com',
+  legalName: 'CLEUDIVAN RICARTE LIMA - ME',
+  taxId: '38.218.984/0001-54',
+  city: 'São Paulo/SP',
+  googleProfile: 'https://share.google/cseBZJLxxZgaJGh9K',
   // Perfis oficiais confirmados pelo Senna.
   socials: {
     instagramAgency: 'https://www.instagram.com/decolaseo/',
     instagramFounder: 'https://www.instagram.com/sennaricarte/',
     instagramBacklinkPro: 'https://www.instagram.com/backlinkpro.shop/',
     facebook: 'https://www.facebook.com/SennaRicarte/',
+    linkedin: 'https://www.linkedin.com/in/senna-ricarte-5235161a7/',
   },
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
   // Mantenha false até cada cliente autorizar a exibição pública do case.

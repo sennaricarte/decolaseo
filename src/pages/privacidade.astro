@@ -21,9 +21,12 @@ import { SITE, waLink } from '../config';
       <div class="prose">
         <h2>Quem trata os seus dados</h2>
         <p>
-          Este site é da <strong>Decola SEO</strong>, agência de criação de sites e consultoria de SEO
-          fundada por Senna Ricarte. Para qualquer assunto sobre privacidade e dados pessoais, fale com a
-          gente pelos canais publicados neste site: <a href={waLink()}>WhatsApp</a>{SITE.email && <> ou pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a></>}.
+          O controlador dos dados tratados neste site é <strong>{SITE.legalName}</strong> (CNPJ {SITE.taxId}),
+          que opera a marca <strong>Decola SEO</strong>, agência de criação de sites e consultoria de SEO
+          fundada por Senna Ricarte, sediada em {SITE.city}, com atendimento para todo o Brasil. Para qualquer
+          assunto sobre privacidade e dados pessoais — inclusive exercer os seus direitos na LGPD — o canal do
+          controlador é o e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou o
+          <a href={waLink()}> WhatsApp</a> publicado neste site.
         </p>
 
         <h2>Dados que você envia ao pedir um diagnóstico</h2>
@@ -87,7 +90,7 @@ import { SITE, waLink } from '../config';
           <li>revogação do consentimento dado para os cookies de medição, pelo rodapé do site;</li>
           <li>eliminação dos dados tratados com base no seu consentimento, observadas as exceções legais.</li>
         </ul>
-        <p>Para exercer qualquer direito, basta chamar nos canais de contato publicados neste site.</p>
+        <p>Para exercer qualquer direito, basta escrever para o canal do controlador indicado no início desta política.</p>
 
         <h2>Segurança</h2>
         <p>

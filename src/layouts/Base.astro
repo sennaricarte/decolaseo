@@ -29,11 +29,15 @@ const org = {
   '@type': 'ProfessionalService',
   '@id': `${SITE.url}/#organization`,
   name: SITE.name,
+  legalName: SITE.legalName,
+  taxID: SITE.taxId,
+  identifier: { '@type': 'PropertyValue', propertyID: 'CNPJ', value: SITE.taxId },
   url: SITE.url,
   slogan: SITE.tagline,
   logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.webp` },
   image: `${SITE.url}/og-image.png`,
   description: SITE.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
   areaServed: { '@type': 'Country', name: 'Brasil' },
   serviceType: ['Criação de sites', 'Consultoria de SEO', 'Link building', 'GEO e AEO'],
   knowsAbout: ['SEO', 'Link building', 'Backlinks', 'Criação de sites', 'SEO local', 'GEO', 'AEO'],
@@ -43,6 +47,7 @@ const org = {
     SITE.socials.instagramFounder,
     SITE.socials.instagramBacklinkPro,
     SITE.socials.facebook,
+    SITE.googleProfile,
   ],
   ...(SITE.email ? { email: SITE.email } : {}),
   ...(SITE.whatsapp
@@ -67,7 +72,7 @@ const person = {
   image: `${SITE.url}/senna.jpg`,
   url: `${SITE.url}/sobre/`,
   worksFor: { '@id': `${SITE.url}/#organization` },
-  sameAs: [SITE.socials.instagramFounder, SITE.socials.facebook],
+  sameAs: [SITE.socials.instagramFounder, SITE.socials.facebook, SITE.socials.linkedin],
   knowsAbout: ['SEO', 'Link building', 'Backlinks', 'Criação de sites', 'SEO local', 'GEO', 'AEO'],
 };
 const site = { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: 'pt-BR', publisher: { '@id': `${SITE.url}/#organization` } };

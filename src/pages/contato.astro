@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { SITE, waLink } from '../config';
+import { SITE, waLink, WHATSAPP_DISPLAY } from '../config';
 ---
 <Base
   title="Contato e pedido de diagnóstico"
@@ -22,11 +22,14 @@ import { SITE, waLink } from '../config';
         <img class="logo" src="/logo.webp" width="237" height="40" alt="Decola SEO" loading="lazy" />
         <h2 class="side-title">Outras formas de falar com a gente</h2>
         <ul class="list-check">
-          {SITE.whatsapp && <li><a style="color:#fff" href={waLink()}>WhatsApp</a></li>}
+          {SITE.whatsapp && <li><a style="color:#fff" href={waLink()}>WhatsApp {WHATSAPP_DISPLAY}</a></li>}
           <li><a style="color:#fff" href={SITE.socials.instagramAgency} target="_blank" rel="me noopener">Instagram @decolaseo</a></li>
           <li><a style="color:#fff" href={SITE.socials.facebook} target="_blank" rel="me noopener">Facebook</a></li>
           {SITE.email && <li><a style="color:#fff" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+          <li><a style="color:#fff" href={SITE.googleProfile} target="_blank" rel="me noopener">Perfil no Google</a></li>
+          <li><a style="color:#fff" href={SITE.socials.linkedin} target="_blank" rel="me noopener">LinkedIn</a></li>
         </ul>
+        <p>{SITE.city} · atendimento para todo o Brasil.</p>
         <p>Analisamos as informações e indicamos o caminho: diagnóstico, proposta e próximos passos.</p>
       </aside>
     </div>
