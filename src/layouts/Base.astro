@@ -30,17 +30,46 @@ const org = {
   '@id': `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/logo.png`,
+  slogan: SITE.tagline,
+  logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.webp` },
   image: `${SITE.url}/og-image.png`,
   description: SITE.description,
   areaServed: { '@type': 'Country', name: 'Brasil' },
   serviceType: ['Criação de sites', 'Consultoria de SEO', 'Link building', 'GEO e AEO'],
+  knowsAbout: ['SEO', 'Link building', 'Backlinks', 'Criação de sites', 'SEO local', 'GEO', 'AEO'],
   founder: { '@id': `${SITE.url}/#senna` },
-  sameAs: [SITE.instagram, SITE.facebook],
+  sameAs: [
+    SITE.socials.instagramAgency,
+    SITE.socials.instagramFounder,
+    SITE.socials.instagramBacklinkPro,
+    SITE.socials.facebook,
+  ],
   ...(SITE.email ? { email: SITE.email } : {}),
-  ...(SITE.whatsapp ? { telephone: `+${SITE.whatsapp}` } : {}),
+  ...(SITE.whatsapp
+    ? {
+        telephone: '+55-11-96148-5763',
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+55-11-96148-5763',
+          contactType: 'sales',
+          areaServed: 'BR',
+          availableLanguage: 'pt-BR',
+        },
+      }
+    : {}),
 };
-const person = { '@type': 'Person', '@id': `${SITE.url}/#senna`, name: FOUNDER.name, jobTitle: 'Consultor de SEO', description: FOUNDER.bio, url: `${SITE.url}/sobre/`, worksFor: { '@id': `${SITE.url}/#organization` } };
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE.url}/#senna`,
+  name: FOUNDER.name,
+  jobTitle: FOUNDER.role,
+  description: FOUNDER.bio,
+  image: `${SITE.url}/senna.jpg`,
+  url: `${SITE.url}/sobre/`,
+  worksFor: { '@id': `${SITE.url}/#organization` },
+  sameAs: [SITE.socials.instagramFounder, SITE.socials.facebook],
+  knowsAbout: ['SEO', 'Link building', 'Backlinks', 'Criação de sites', 'SEO local', 'GEO', 'AEO'],
+};
 const site = { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: 'pt-BR', publisher: { '@id': `${SITE.url}/#organization` } };
 const crumbs = breadcrumbs.length
   ? [{

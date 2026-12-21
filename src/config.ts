@@ -8,12 +8,26 @@ export const SITE = {
   // WhatsApp padrão: (11) 96148-5763. Pode ser sobrescrito por PUBLIC_WHATSAPP.
   whatsapp: (import.meta.env.PUBLIC_WHATSAPP || '5511961485763').replace(/\D/g, ''),
   email: import.meta.env.PUBLIC_EMAIL ?? '',
-  instagram: 'https://www.instagram.com/decolaseo/',
-  facebook: 'https://www.facebook.com/SennaRicarte/',
+  // Perfis oficiais confirmados pelo Senna.
+  socials: {
+    instagramAgency: 'https://www.instagram.com/decolaseo/',
+    instagramFounder: 'https://www.instagram.com/sennaricarte/',
+    instagramBacklinkPro: 'https://www.instagram.com/backlinkpro.shop/',
+    facebook: 'https://www.facebook.com/SennaRicarte/',
+  },
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
   // Mantenha false até cada cliente autorizar a exibição pública do case.
   casesPublic: false,
 };
+
+// Telefone formatado para exibição: 5511961485763 -> (11) 96148-5763.
+const formatPhone = (digits: string) => {
+  const local = digits.startsWith('55') ? digits.slice(2) : digits;
+  if (local.length === 11) return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+  if (local.length === 10) return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+  return digits;
+};
+export const WHATSAPP_DISPLAY = SITE.whatsapp ? formatPhone(SITE.whatsapp) : '';
 
 export const waLink = (msg = 'Olá! Quero um diagnóstico de SEO para o meu negócio.') =>
   SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}` : '/contato/';

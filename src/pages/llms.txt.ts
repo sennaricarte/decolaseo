@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { services } from '../data/services';
 import { segments } from '../data/segments';
 import { posts } from '../lib/hubs';
-import { SITE } from '../config';
+import { SITE, FOUNDER, WHATSAPP_DISPLAY } from '../config';
 
 export const GET: APIRoute = async () => {
   const blog = await posts();
@@ -21,6 +21,14 @@ ${segments.map((s) => `- [${s.name}](${SITE.url}/segmentos/${s.slug}/): ${s.desc
 - [Cases](${SITE.url}/cases/)
 - [Sobre](${SITE.url}/sobre/)
 - [Contato](${SITE.url}/contato/)
+
+## Contato e perfis oficiais
+- Fundador: ${FOUNDER.name} (${FOUNDER.role})
+- WhatsApp: ${WHATSAPP_DISPLAY}
+- Instagram da agência: ${SITE.socials.instagramAgency}
+- Instagram do fundador: ${SITE.socials.instagramFounder}
+- Instagram BacklinkPro: ${SITE.socials.instagramBacklinkPro}
+- Facebook: ${SITE.socials.facebook}
 
 ## Blog
 ${blog.map((p) => `- [${p.data.title}](${SITE.url}/blog/${p.id}/): ${p.data.description}`).join('\n')}
