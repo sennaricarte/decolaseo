@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, waLink } from '../config';
+---
+
+<Base
+  title="Política de Privacidade"
+  description="Como a Decola SEO trata os dados de quem visita o site e pede um diagnóstico: o que é coletado, para quê, cookies de medição só com consentimento e seus direitos na LGPD."
+  breadcrumbs={[{ name: 'Privacidade', href: '/privacidade/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Início</a> › Privacidade</nav>
+      <h1>Política de Privacidade</h1>
+      <p class="lead">O que acontece com os seus dados quando você visita este site ou pede um diagnóstico.</p>
+      <p class="meta">Última atualização: dezembro de 2026.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Quem trata os seus dados</h2>
+        <p>
+          Este site é da <strong>Decola SEO</strong>, agência de criação de sites e consultoria de SEO
+          fundada por Senna Ricarte. Para qualquer assunto sobre privacidade e dados pessoais, fale com a
+          gente pelos canais publicados neste site: <a href={waLink()}>WhatsApp</a>{SITE.email && <> ou pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a></>}.
+        </p>
+
+        <h2>Dados que você envia ao pedir um diagnóstico</h2>
+        <p>
+          O formulário deste site não grava nada em servidor nosso: ao enviar, ele abre o WhatsApp com uma
+          mensagem pronta contendo o que você preencheu (nome, segmento, cidade, endereço do site, serviço
+          de interesse e a sua mensagem). O envio só acontece se você confirmar no WhatsApp, e a conversa
+          passa a existir no WhatsApp, sob as regras da Meta.
+        </p>
+        <p>
+          Usamos essas informações apenas para responder ao seu contato, preparar o diagnóstico e, se fizer
+          sentido para os dois lados, enviar uma proposta. Não vendemos nem cedemos os seus dados para
+          terceiros com finalidade de marketing.
+        </p>
+
+        <h2>Cookies e medição de audiência</h2>
+        <p>
+          Este site usa cookies de medição do Google Analytics, carregados pelo Google Tag Manager,
+          <strong>somente se você aceitar no banner de cookies</strong>. Sem o seu aceite, nenhum script de
+          medição é carregado. Com o aceite, o Google pode registrar dados de navegação (páginas visitadas,
+          origem do acesso, tipo de dispositivo e interações como cliques nos botões de WhatsApp) de forma
+          agregada, para entendermos como o site é usado e melhorá-lo.
+        </p>
+        <p>
+          Você pode mudar de ideia a qualquer momento pelo link
+          <strong>“Preferências de cookies”</strong> no rodapé do site. A sua escolha fica guardada no seu
+          navegador; se você recusar, a medição não é ativada nas próximas visitas neste aparelho.
+        </p>
+
+        <h2>Registros técnicos da hospedagem</h2>
+        <p>
+          Como qualquer site, a infraestrutura de hospedagem e distribuição de conteúdo (Cloudflare) pode
+          registrar dados técnicos de acesso, como endereço IP, data e hora e páginas requisitadas, para
+          operar o serviço e proteger o site contra abusos.
+        </p>
+
+        <h2>Com quem os dados podem ser compartilhados</h2>
+        <ul>
+          <li><strong>Meta (WhatsApp)</strong> — quando você inicia uma conversa pelos botões ou formulário do site.</li>
+          <li><strong>Google</strong> — medição de audiência (Analytics/Tag Manager), apenas com o seu consentimento.</li>
+          <li><strong>Cloudflare</strong> — hospedagem e entrega do site.</li>
+        </ul>
+        <p>Fora essas situações, só compartilhamos dados se houver obrigação legal ou ordem de autoridade competente.</p>
+
+        <h2>Por quanto tempo guardamos</h2>
+        <p>
+          As conversas de WhatsApp e e-mail são mantidas pelo tempo necessário para atender você e, havendo
+          contratação, cumprir as obrigações do serviço e da lei. Os dados de medição seguem os prazos de
+          retenção configurados no Google Analytics. Você pode pedir a exclusão dos seus dados a qualquer
+          momento pelos canais de contato acima, ressalvadas as hipóteses em que a lei permite ou exige a
+          manutenção.
+        </p>
+
+        <h2>Seus direitos (LGPD)</h2>
+        <p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir:</p>
+        <ul>
+          <li>confirmação de que tratamos dados seus e acesso a esses dados;</li>
+          <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a lei;</li>
+          <li>informação sobre com quem compartilhamos os seus dados;</li>
+          <li>revogação do consentimento dado para os cookies de medição, pelo rodapé do site;</li>
+          <li>eliminação dos dados tratados com base no seu consentimento, observadas as exceções legais.</li>
+        </ul>
+        <p>Para exercer qualquer direito, basta chamar nos canais de contato publicados neste site.</p>
+
+        <h2>Segurança</h2>
+        <p>
+          O site é servido por HTTPS e não mantém banco de dados de visitantes: não há cadastro, login nem
+          armazenamento de formulário neste site. Ainda assim, nenhum meio de transmissão é totalmente
+          isento de risco, e recomendamos não enviar dados sensíveis (como senhas ou dados bancários) pelos
+          canais de contato.
+        </p>
+
+        <h2>Alterações desta política</h2>
+        <p>
+          Se esta política mudar, a versão atualizada será publicada nesta página, com a data de atualização
+          no topo. Mudanças relevantes no uso de cookies serão comunicadas pelo banner de consentimento.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
