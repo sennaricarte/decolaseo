@@ -1,0 +1,28 @@
+# Resgate do legado (PR1, 2026-12-21): URLs da versão anterior do site que
+# retornavam 404 sem redirect, perdendo as impressões registradas no
+# Search Console. Regras explícitas por URL, com e sem barra final.
+# /servico/backlink/ tinha 329 impressões/28d; seo-para-negocios-locais 147;
+# planos-de-seo 92 (GSC, dados até 19/12/2026).
+/servico/backlink /servicos/backlinks/ 301
+/servico/backlink/ /servicos/backlinks/ 301
+/servico/seo-para-negocios-locais /blog/seo-para-negocios-locais/ 301
+/servico/seo-para-negocios-locais/ /blog/seo-para-negocios-locais/ 301
+/servico/planos-de-seo /planos/ 301
+/servico/planos-de-seo/ /planos/ 301
+/servico /servicos/ 301
+/servico/ /servicos/ 301
+/servico/consultoria-seo /servicos/consultoria-seo/ 301
+/servico/consultoria-seo/ /servicos/consultoria-seo/ 301
+/servico/auditoria-seo /servicos/consultoria-seo/ 301
+/servico/auditoria-seo/ /servicos/consultoria-seo/ 301
+/blog/seo-local /blog/seo-para-negocios-locais/ 301
+/blog/seo-local/ /blog/seo-para-negocios-locais/ 301
+/blog/google-meu-negocio /blog/perfil-da-empresa-no-google/ 301
+/blog/google-meu-negocio/ /blog/perfil-da-empresa-no-google/ 301
+/blog/o-que-e-seo /blog/ 301
+/blog/o-que-e-seo/ /blog/ 301
+/funcionalidades /servicos/ 301
+/funcionalidades/ /servicos/ 301
+/feed /blog/ 301
+/feed/ /blog/ 301
+/sitemap.xml /sitemap-index.xml 301
