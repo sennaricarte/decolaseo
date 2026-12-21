@@ -282,3 +282,17 @@ a.post-card:hover .post-bg{transform:scale(1.05)}
 .featured-card .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 .featured-card .btn-ghost:hover{color:var(--dark);background:#fff}
 .grid>.callout{align-self:start}
+
+/* consentimento LGPD + links legais */
+.consent{position:fixed;left:18px;right:88px;bottom:18px;z-index:70;max-width:640px;background:var(--dark);color:#e8e9f2;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:0 18px 44px rgba(0,0,0,.4);padding:18px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.consent[hidden]{display:none}
+.consent p{margin:0;flex:1 1 320px;font-size:.9rem;line-height:1.55}
+.consent a{color:#fff;text-decoration:underline}
+.consent-actions{display:flex;gap:10px;flex:none}
+@media(max-width:620px){.consent{right:18px;bottom:84px}}
+.legal{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+.legal p{margin:0}
+.legal-links{display:flex;gap:20px;flex-wrap:wrap}
+.legal-links a{color:#c3c5d3}
+.legal-link-btn{background:none;border:0;padding:0;font:inherit;color:#c3c5d3;cursor:pointer}
+.legal-link-btn:hover{color:#fff}

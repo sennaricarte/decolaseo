@@ -26,3 +26,9 @@
 /feed /blog/ 301
 /feed/ /blog/ 301
 /sitemap.xml /sitemap-index.xml 301
+
+# Páginas legais (PR2): URLs da versão anterior para as novas páginas.
+/politica-de-privacidade /privacidade/ 301
+/politica-de-privacidade/ /privacidade/ 301
+/termos-de-servico /termos/ 301
+/termos-de-servico/ /termos/ 301

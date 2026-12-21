@@ -1,0 +1,128 @@
+---
+import { SITE } from '../config';
+---
+
+{/* Medição/LGPD (PR2): só é renderizado quando PUBLIC_GTM_ID está setado.
+    Sem ID, o site não carrega script de medição nenhum e não exibe banner.
+    Com ID: Consent Mode v2 com defaults negados e o container do GTM só
+    carrega após o aceite no banner (ou se o aceite já estiver salvo). */}
+<div id="consent-banner" class="consent" role="dialog" aria-label="Preferências de cookies" hidden>
+  <p>
+    Usamos cookies de medição (Google Analytics, via Google Tag Manager) para entender como o site é
+    usado. Eles só são ativados se você aceitar. Saiba mais na
+    <a href="/privacidade/">Política de Privacidade</a>.
+  </p>
+  <div class="consent-actions">
+    <button type="button" id="consent-refuse" class="btn btn-ghost btn-sm">Recusar</button>
+    <button type="button" id="consent-accept" class="btn btn-sm">Aceitar</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ gtmId: SITE.gtmId }}>
+  (function () {
+    var KEY = 'decola-consent';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    // Consent Mode v2: tudo negado até o aceite explícito.
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500,
+    });
+
+    var choice = null;
+    try { choice = window.localStorage.getItem(KEY); } catch (e) {}
+    var banner = document.getElementById('consent-banner');
+    var loaded = false;
+
+    function loadGtm() {
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+      document.head.appendChild(s);
+    }
+
+    function grant() {
+      window.__decolaConsent = 'granted';
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+      });
+      loadGtm();
+    }
+
+    function save(value) {
+      choice = value;
+      try { window.localStorage.setItem(KEY, value); } catch (e) {}
+      if (banner) banner.hidden = true;
+      if (value === 'granted') grant();
+      else {
+        window.__decolaConsent = 'denied';
+        // Se o GTM já carregou nesta página (troca de escolha), revoga no Consent Mode.
+        if (loaded) gtag('consent', 'update', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+      }
+    }
+
+    if (choice === 'granted') grant();
+    else if (choice === 'denied') window.__decolaConsent = 'denied';
+    else if (banner) banner.hidden = false;
+
+    var accept = document.getElementById('consent-accept');
+    var refuse = document.getElementById('consent-refuse');
+    if (accept) accept.addEventListener('click', function () { save('granted'); });
+    if (refuse) refuse.addEventListener('click', function () { save('denied'); });
+
+    // "Preferências de cookies" no rodapé: reabre o banner para trocar a escolha.
+    var prefs = document.getElementById('cookie-prefs');
+    if (prefs && banner) prefs.addEventListener('click', function () { banner.hidden = false; });
+
+    // Eventos: só disparam com consentimento aceito (GTM carregado).
+    function track(payload) {
+      if (window.__decolaConsent !== 'granted') return;
+      payload.page_path = window.location.pathname;
+      window.dataLayer.push(payload);
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var location = a.classList.contains('wa-float') ? 'botao_flutuante'
+        : a.closest('footer') ? 'rodape'
+        : a.closest('header') ? 'cabecalho'
+        : 'conteudo';
+      var text = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) {
+        track({ event: 'whatsapp_click', link_location: location, link_text: text });
+      } else if (href.indexOf('mailto:') === 0) {
+        track({ event: 'email_click', link_location: location, link_text: text });
+      } else if (href.indexOf('tel:') === 0) {
+        track({ event: 'phone_click', link_location: location, link_text: text });
+      }
+    });
+
+    // Formulário de lead: sem dados pessoais no evento, só o interesse escolhido.
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (!f || f.id !== 'lead') return;
+      var interesse = '';
+      try { interesse = (new FormData(f).get('interesse') || '').toString(); } catch (err) {}
+      track({ event: 'generate_lead', form_id: 'lead', interesse: interesse });
+    });
+  })();
+</script>
