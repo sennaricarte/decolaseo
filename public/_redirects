@@ -32,3 +32,7 @@
 /politica-de-privacidade/ /privacidade/ 301
 /termos-de-servico /termos/ 301
 /termos-de-servico/ /termos/ 301
+
+# Atalho curto do serviço de GEO (a página vive em /servicos/geo-aeo/).
+/servicos/geo /servicos/geo-aeo/ 301
+/servicos/geo/ /servicos/geo-aeo/ 301
