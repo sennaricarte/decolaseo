@@ -22,7 +22,7 @@ const schema = [
 ];
 ---
 <Base
-  title={s.name}
+  title={s.seoTitle ?? s.name}
   description={s.description}
   schema={schema}
   breadcrumbs={[{ name: 'Serviços', href: '/servicos/' }, { name: s.name, href: `/servicos/${s.slug}/` }]}
@@ -73,6 +73,27 @@ const schema = [
     </div>
   </section>
 
+  {s.formats && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Formatos de contratação</h2>
+          <p>Comece pelo diagnóstico ou contrate a base completa. Valores sob orçamento, informados na proposta.</p>
+        </div>
+        <div class="grid g3">
+          {s.formats.map((f) => (
+            <div class="card">
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+              <ul class="list-check">{f.items.map((i) => <li>{i}</li>)}</ul>
+              <p><a class="more" href={waLink(`Olá! Quero saber mais sobre: ${f.t}.`)}>Pedir proposta →</a></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2>Como funciona</h2></div>
@@ -105,6 +126,23 @@ const schema = [
           ))}
         </div>
         <p class="center" style="margin-top:34px"><a class="btn" href="/cases/">Ver todos os cases</a></p>
+      </div>
+    </section>
+  )}
+
+  {s.related && (
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head"><h2>Serviços relacionados</h2></div>
+        <div class="grid g3">
+          {s.related.map((slug) => { const r = serviceBySlug(slug); return (
+            <a class="card" href={`/servicos/${r.slug}/`}>
+              <h3>{r.name}</h3>
+              <p>{r.short}</p>
+              <span class="more">Ver detalhes →</span>
+            </a>
+          ); })}
+        </div>
       </div>
     </section>
   )}

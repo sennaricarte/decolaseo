@@ -4,6 +4,9 @@ export type Service = {
   process: { t: string; d: string }[]; faq: { q: string; a: string }[];
   icon: string;
   featured?: boolean;
+  seoTitle?: string;
+  formats?: { t: string; d: string; items: string[] }[];
+  related?: string[];
   split?: { title: string; left: { h: string; items: string[] }; right: { h: string; items: string[] } };
 };
 
@@ -164,31 +167,71 @@ export const services: Service[] = [
   {
     slug: 'geo-aeo',
     name: 'GEO e AEO: aparecer na IA',
-    short: 'Estrutura e conteúdo para ser citado no ChatGPT e na IA do Google.',
-    h1: 'GEO e AEO: faça sua empresa aparecer nas respostas de IA',
-    description: 'Otimização para mecanismos generativos: conteúdo claro, dados estruturados e autoridade para ser citado no ChatGPT e nas respostas de IA do Google.',
+    seoTitle: 'GEO: como aparecer no ChatGPT e nas buscas com IA',
+    short: 'Diagnóstico, implantação e monitoramento para sua empresa ser citada nas respostas de IA.',
+    h1: 'GEO: aumente as chances de sua empresa ser indicada nas buscas com IA',
+    description: 'Serviço de GEO e AEO para aparecer no ChatGPT, no Gemini, no Perplexity e nas respostas de IA do Google: diagnóstico, entidade clara, conteúdo citável, menções e monitoramento mensal.',
     icon: 'bot',
-    intro: 'Cada vez mais gente pergunta a uma IA antes de ligar para uma empresa. GEO e AEO organizam seu site para ser entendido e citado nessas respostas.',
-    forWho: ['Negócios que querem ser lembrados quando a IA responde "quem contratar"', 'Sites com bom conteúdo, mas pouco claro para máquinas', 'Quem já faz SEO e quer cobrir também a busca por IA'],
+    intro: 'GEO é a otimização para sua empresa ser citada e recomendada nas respostas de IA, como ChatGPT, Gemini, Perplexity e os resumos de IA do Google. Ninguém controla o que a IA responde, e nós não prometemos indicação garantida. O trabalho aumenta as chances de a sua empresa ser a resposta quando um cliente pergunta à IA quem contratar.',
+    forWho: [
+      'Empresas que querem ser lembradas quando a IA responde quem contratar no seu segmento e na sua cidade',
+      'Negócios locais que já aparecem no Google, mas não aparecem nas respostas de IA',
+      'Sites com bom conteúdo, mas com informações espalhadas e pouco claras para as máquinas',
+      'Quem já faz SEO e quer cobrir também a busca com IA, sem trocar a base que já funciona',
+    ],
     deliverables: [
-      { t: 'Conteúdo em formato de resposta', d: 'Perguntas reais com respostas diretas, no início da seção.' },
-      { t: 'Dados estruturados', d: 'FAQPage, Organization, LocalBusiness e Article em JSON-LD.' },
-      { t: 'Clareza de entidade', d: 'Nome, serviços, região e contato consistentes em todo o site.' },
-      { t: 'Sinais de confiança', d: 'Autoria, datas de atualização e fontes quando o tema pede.' },
-      { t: 'Arquivo llms.txt', d: 'Resumo do site em formato simples para ferramentas de IA.' },
-      { t: 'Monitoramento', d: 'Teste periódico de perguntas-chave em buscadores e assistentes de IA.' },
+      { t: 'Entidade clara', d: 'Quem é a empresa, o que faz, onde atende, CNPJ e canais oficiais consistentes no site, no Perfil da Empresa no Google e nos perfis sociais, com dados estruturados em JSON-LD.' },
+      { t: 'Conteúdo citável', d: 'Páginas que respondem direto, com área atendida, prazos, prova e preço quando você autoriza publicar. Perguntas frequentes reais, tabelas e dados com data, em formato que a IA consegue extrair e citar.' },
+      { t: 'Prova social legível por máquina', d: 'Avaliações no Google, depoimentos e cases organizados para a IA entender quem já contratou e o que foi entregue.' },
+      { t: 'Menções de terceiros e backlinks', d: 'Citações e links em sites e portais que as IAs já leem, com contexto e âncoras naturais. É a parte que quem só monitora não entrega.' },
+      { t: 'Presença nos índices que alimentam a IA', d: 'Site indexado e saudável no Google e no Bing, que alimenta respostas de assistentes de IA. Inclui sitemap, robots e o arquivo llms.txt com o resumo do site.' },
+      { t: 'Monitoramento nas IAs', d: 'Teste mensal com perguntas reais dos seus clientes no ChatGPT, no Gemini, no Perplexity e nas respostas de IA do Google, medindo a sua presença contra a dos concorrentes.' },
+    ],
+    formats: [
+      {
+        t: 'Diagnóstico GEO',
+        d: 'O ponto de partida, com escopo fechado.',
+        items: [
+          'Teste de 20 a 30 perguntas reais do seu cliente nas principais IAs',
+          'Relatório de onde a sua empresa aparece e onde o concorrente aparece',
+          'Lista do que falta para aumentar as chances de citação, por prioridade',
+        ],
+      },
+      {
+        t: 'Implantação GEO',
+        d: 'Projeto para construir a base que faz a IA citar.',
+        items: [
+          'Entidade, dados estruturados e Perfil da Empresa no Google alinhados',
+          'Páginas citáveis, perguntas frequentes e arquivo llms.txt',
+          'Menções e backlinks em sites relevantes do seu universo',
+        ],
+      },
+      {
+        t: 'Monitoramento mensal',
+        d: 'Acompanhamento contínuo, junto ou separado do SEO mensal.',
+        items: [
+          'Medição mensal da presença nas IAs contra os concorrentes',
+          'Ajustes de conteúdo a partir do que as respostas mostram',
+          'Novas menções para reforçar a autoridade da marca',
+        ],
+      },
     ],
     process: [
-      { t: 'Mapa de perguntas', d: 'Listamos o que seu cliente pergunta antes de comprar.' },
-      { t: 'Estrutura', d: 'Reorganizamos as páginas para respostas diretas.' },
-      { t: 'Dados estruturados', d: 'Implementamos o schema adequado.' },
-      { t: 'Teste', d: 'Verificamos como as IAs respondem e ajustamos.' },
+      { t: 'Mapa de perguntas', d: 'Listamos o que o seu cliente pergunta à IA antes de contratar, por serviço e por cidade.' },
+      { t: 'Teste nas IAs', d: 'Rodamos as perguntas e registramos quem é citado, com que fonte e em que posição da resposta.' },
+      { t: 'Implantação da base', d: 'Corrigimos entidade, conteúdo, prova social e menções na ordem de maior impacto.' },
+      { t: 'Monitoramento e ajuste', d: 'Repetimos o teste todo mês e ajustamos o que as respostas mostrarem.' },
     ],
     faq: [
-      { q: 'GEO substitui o SEO?', a: 'Não. A base é a mesma: conteúdo útil, site técnico correto e autoridade. GEO e AEO ampliam essa base.' },
-      { q: 'Dá para garantir citação em IA?', a: 'Não. Os modelos mudam e as respostas variam. Aumentamos as chances com clareza, estrutura e autoridade.' },
-      { q: 'Preciso de site novo?', a: 'Nem sempre. Muitas melhorias podem ser feitas no site atual.' },
+      { q: 'Vocês garantem que minha empresa vai aparecer no ChatGPT?', a: 'Não. Ninguém controla as respostas de uma IA, e quem promete indicação garantida está vendendo o que não pode entregar. O que fazemos é aumentar as chances: entidade clara, conteúdo citável, prova social, menções de terceiros e presença nos índices que alimentam as respostas.' },
+      { q: 'Em quanto tempo aparecem os primeiros sinais?', a: 'Depende do ponto de partida. Correções de entidade e de conteúdo costumam ser percebidas primeiro nas respostas que buscam na web na hora da pergunta. Autoridade e menções levam mais tempo. O monitoramento mensal mostra a evolução pergunta a pergunta, sem promessa de prazo.' },
+      { q: 'GEO serve para empresa local?', a: 'Serve, e é onde a disputa está mais aberta. Perguntas como quem contratar na cidade dependem de sinais locais claros: Perfil da Empresa no Google completo, avaliações, área atendida declarada e páginas de serviço por região.' },
+      { q: 'Preciso trocar o site para fazer GEO?', a: 'Nem sempre. Na maioria dos casos, a base é ajustada no site atual: textos, dados estruturados, perguntas frequentes e prova social. O diagnóstico mostra se vale otimizar ou reconstruir.' },
+      { q: 'Como vocês medem se está funcionando?', a: 'Com um conjunto fixo de perguntas reais dos seus clientes, testadas todo mês nas principais IAs. O relatório mostra em quantas respostas a sua empresa aparece, quem mais aparece e quais fontes a IA citou. É medição de presença, não promessa de posição.' },
+      { q: 'GEO substitui o SEO?', a: 'Não. A base é a mesma: site técnico correto, conteúdo útil e autoridade. O SEO cuida da busca tradicional e o GEO amplia essa base para as respostas de IA. Um fortalece o outro.' },
+      { q: 'Quanto custa o serviço de GEO?', a: 'O diagnóstico tem escopo fechado e o valor é informado na proposta, depois de entendermos o segmento e a cidade. Implantação e monitoramento são sob orçamento, como os demais serviços da Decola SEO.' },
     ],
+    related: ['consultoria-seo', 'curadoria-de-backlinks', 'criacao-de-sites'],
   },
 ];
 
